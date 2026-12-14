@@ -5,18 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#ffffff" id="metaThemeColor" />
   <title>輕盈日記｜飲食與赤字控制</title>
   <style>
+    /* ==================== 預設主題：經典清新綠 ==================== */
     :root {
       --bg: #f6f7f9;
       --card: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-tint: #f0fdf4;
       --text: #1f2937;
       --muted: #6b7280;
       --border: #e5e7eb;
+      --border-tint: #bbf7d0;
       --primary: #10b981;
       --primary-dark: #059669;
+      --primary-soft: #ecfdf5;
+      --primary-text-on-btn: #ffffff;
+      --water-pure: #0ea5e9;
+      --water-other: #14b8a6;
+      --water-track: #e0f2fe;
       --danger: #ef4444;
+      --danger-soft: #fef2f2;
+      --danger-border: #fca5a5;
       --warn-bg: #fffbeb;
       --warn-border: #fcd34d;
       --warn-text: #92400e;
@@ -24,6 +35,47 @@
       --c-orange: #f59e0b;
       --c-blue: #3b82f6;
       --c-purple: #8b5cf6;
+      --badge-period-bg: #fce7f3;
+      --badge-period-text: #be185d;
+      --badge-med-bg: #e0e7ff;
+      --badge-med-text: #3730a3;
+      --med-checked-bg: #eef2ff;
+      --med-checked-border: #6366f1;
+    }
+
+    /* ==================== 主題二：溫柔的粉彩·第 4 組 ==================== */
+    [data-theme="pastel4"] {
+      --bg: #F6F5EE;
+      --card: #FCFBF7;
+      --surface-soft: #ECEAD9;
+      --surface-tint: #D9E7D2;
+      --text: #2F3834;
+      --muted: #6C7670;
+      --border: #E2DFCE;
+      --border-tint: #BCC7A5;
+      --primary: #A5E0D0;
+      --primary-dark: #3B7366;
+      --primary-soft: #E5F5F0;
+      --primary-text-on-btn: #21453D;
+      --water-pure: #99B2D9;
+      --water-other: #A5E0D0;
+      --water-track: #E7ECF4;
+      --danger: #C96B6B;
+      --danger-soft: #F9EDED;
+      --danger-border: #E5B5B5;
+      --warn-bg: #F7F3E3;
+      --warn-border: #D9CCA3;
+      --warn-text: #6E5D2F;
+      --c-green: #A5E0D0;
+      --c-orange: #D9CCA3;
+      --c-blue: #99B2D9;
+      --c-purple: #BCC7A5;
+      --badge-period-bg: #F3E5E8;
+      --badge-period-text: #8C4A58;
+      --badge-med-bg: #E5EBF5;
+      --badge-med-text: #455B80;
+      --med-checked-bg: #EBF0F7;
+      --med-checked-border: #99B2D9;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -32,7 +84,40 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 84px;
+      padding-bottom: 86px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* 極簡線條圖示統一設定 */
+    .ico {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+      vertical-align: -3px;
+    }
+    .ico-sm { width: 14px; height: 14px; vertical-align: -2px; }
+    .ico-lg { width: 20px; height: 20px; }
+    .title-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--primary-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .card-title-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
 
     header {
@@ -45,17 +130,39 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      transition: background-color 0.25s ease;
     }
-    header h1 { font-size: 17px; margin: 0; font-weight: 700; }
+    header h1 {
+      font-size: 17px;
+      margin: 0;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.3px;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--primary);
+      color: var(--primary-text-on-btn);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
     .date-nav { display: flex; align-items: center; gap: 6px; }
     .date-nav button {
       border: 1px solid var(--border);
-      background: #fff;
+      background: var(--card);
       color: var(--text);
       border-radius: 8px;
-      padding: 4px 10px;
-      font-size: 14px;
+      padding: 5px 8px;
+      font-size: 13px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .date-nav input[type="date"] {
       border: 1px solid var(--border);
@@ -63,7 +170,7 @@
       padding: 4px 8px;
       font-size: 13px;
       color: var(--text);
-      background: #fff;
+      background: var(--card);
     }
 
     .container { max-width: 540px; margin: 0 auto; padding: 14px; }
@@ -75,8 +182,9 @@
       border-radius: 16px;
       padding: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      box-shadow: 0 2px 8px rgba(47, 56, 52, 0.03);
       border: 1px solid var(--border);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
     .card-title {
       font-size: 15px;
@@ -85,6 +193,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
     .alert-banner {
@@ -104,8 +213,8 @@
       font-size: 12px;
       padding: 4px 10px;
       border-radius: 6px;
-      border: 1px solid #f59e0b;
-      background: #fff;
+      border: 1px solid var(--warn-border);
+      background: var(--card);
       color: var(--warn-text);
       cursor: pointer;
     }
@@ -117,15 +226,20 @@
       text-align: center;
       margin-bottom: 12px;
     }
-    .cal-box { background: var(--bg); padding: 10px 6px; border-radius: 12px; }
+    .cal-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 10px 6px;
+      border-radius: 12px;
+    }
     .cal-label { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
     .cal-val { font-size: 18px; font-weight: 700; }
     .cal-val.over { color: var(--danger); }
     .cal-val.good { color: var(--primary-dark); }
 
     .ledger-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 11px 12px;
       font-size: 12.5px;
@@ -133,13 +247,14 @@
       margin-bottom: 12px;
     }
     .ledger-row { display: flex; justify-content: space-between; gap: 8px; }
-    .ledger-divider { border-top: 1px dashed #cbd5e1; margin: 6px 0; }
+    .ledger-divider { border-top: 1px dashed var(--border-tint); margin: 6px 0; }
     .ledger-deficit-pos { color: var(--primary-dark); font-weight: 700; }
     .ledger-deficit-neg { color: var(--danger); font-weight: 700; }
 
     .segmented-bar {
-      height: 14px;
-      background: #e5e7eb;
+      height: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
       border-radius: 999px;
       overflow: hidden;
       display: flex;
@@ -153,23 +268,23 @@
       font-size: 12px;
       color: var(--muted);
     }
-    .legend-item { display: flex; align-items: center; gap: 4px; }
+    .legend-item { display: flex; align-items: center; gap: 5px; }
     .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
 
     .water-bar-wrap {
       height: 12px;
-      background: #e0f2fe;
+      background: var(--water-track);
       border-radius: 999px;
       overflow: hidden;
       display: flex;
       margin: 8px 0;
     }
-    .water-seg-pure { background: #0ea5e9; height: 100%; }
-    .water-seg-other { background: #14b8a6; height: 100%; }
+    .water-seg-pure { background: var(--water-pure); height: 100%; transition: width 0.25s; }
+    .water-seg-other { background: var(--water-other); height: 100%; transition: width 0.25s; }
     .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .chip {
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--surface-soft);
       color: var(--text);
       border-radius: 999px;
       padding: 6px 11px;
@@ -180,8 +295,8 @@
       gap: 5px;
     }
     .chip.active {
-      background: #ecfdf5;
-      border-color: var(--primary);
+      background: var(--primary-soft);
+      border-color: var(--primary-dark);
       color: var(--primary-dark);
       font-weight: 600;
     }
@@ -194,7 +309,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       font-size: 14px;
-      background: #fff;
+      background: var(--card);
       color: var(--text);
     }
     textarea.backup-area {
@@ -210,20 +325,25 @@
     .btn {
       width: 100%;
       padding: 11px;
-      border: none;
+      border: 1px solid transparent;
       border-radius: 10px;
       background: var(--primary);
-      color: #ffffff;
+      color: var(--primary-text-on-btn);
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
-    .btn:active { background: var(--primary-dark); }
+    .btn:active { filter: brightness(0.95); }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-outline {
-      background: #ffffff;
-      color: #1f2937;
+      background: var(--card);
+      color: var(--text);
       border: 1px solid var(--border);
+      font-weight: 600;
     }
     .btn-sm {
       padding: 5px 10px;
@@ -242,8 +362,13 @@
       border-radius: 10px;
       font-size: 13px;
       cursor: pointer;
+      background: var(--card);
     }
-    .color-opt.selected { border-color: var(--text); background: #f9fafb; font-weight: 600; }
+    .color-opt.selected {
+      border-color: var(--primary-dark);
+      background: var(--surface-soft);
+      font-weight: 600;
+    }
 
     .list-item {
       display: flex;
@@ -257,15 +382,15 @@
     .del-btn {
       background: none;
       border: none;
-      color: #9ca3af;
-      font-size: 16px;
+      color: var(--muted);
+      font-size: 15px;
       cursor: pointer;
       padding: 4px 8px;
     }
     .edit-btn {
       background: none;
       border: none;
-      color: #2563eb;
+      color: var(--primary-dark);
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
@@ -277,6 +402,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 8px 0;
+      gap: 10px;
     }
     .switch { position: relative; display: inline-block; width: 46px; height: 26px; flex-shrink: 0; }
     .switch input { opacity: 0; width: 0; height: 0; }
@@ -288,12 +414,12 @@
       position: absolute; content: ""; height: 20px; width: 20px;
       left: 3px; bottom: 3px; background-color: white; border-radius: 50%; transition: .2s;
     }
-    input:checked + .slider { background-color: var(--primary); }
-    input:checked + .slider.period { background-color: #ec4899; }
+    input:checked + .slider { background-color: var(--primary-dark); }
+    input:checked + .slider.period { background-color: var(--badge-period-text); }
     input:checked + .slider:before { transform: translateX(20px); }
 
     .macro-panel {
-      background: #f9fafb;
+      background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px;
@@ -306,20 +432,20 @@
       margin-top: 8px;
     }
     .macro-box {
-      background: #fff;
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 8px 10px;
     }
     .macro-box.over-limit {
-      background: #fef2f2;
-      border-color: #fca5a5;
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
     }
     .macro-name { font-size: 11px; color: var(--muted); }
     .macro-val { font-size: 14px; font-weight: 700; margin-top: 2px; color: var(--text); }
-    .macro-box.over-limit .macro-val { color: #dc2626; }
+    .macro-box.over-limit .macro-val { color: var(--danger); }
     .macro-target { font-size: 11px; color: var(--muted); }
-    .macro-box.over-limit .macro-target { color: #b91c1c; font-weight: 600; }
+    .macro-box.over-limit .macro-target { color: var(--danger); font-weight: 600; }
 
     .med-check-card {
       display: flex;
@@ -330,23 +456,66 @@
       border-radius: 12px;
       margin-bottom: 8px;
       cursor: pointer;
+      background: var(--card);
       transition: 0.15s;
     }
     .med-check-card.checked {
-      border-color: #6366f1;
-      background: #eef2ff;
+      border-color: var(--med-checked-border);
+      background: var(--med-checked-bg);
     }
     .med-badge-type {
       font-size: 11px;
       padding: 2px 7px;
       border-radius: 6px;
-      background: #e5e7eb;
-      color: #374151;
+      background: var(--surface-soft);
+      color: var(--muted);
       margin-right: 6px;
     }
     .med-check-card.checked .med-badge-type {
-      background: #c7d2fe;
-      color: #3730a3;
+      background: var(--badge-med-bg);
+      color: var(--badge-med-text);
+    }
+
+    /* 主題選擇卡片 */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .theme-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+      background: var(--card);
+      cursor: pointer;
+      text-align: left;
+      transition: 0.18s;
+    }
+    .theme-card.active {
+      border-color: var(--primary-dark);
+      background: var(--surface-soft);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .theme-swatches {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 7px;
+    }
+    .theme-swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+    .theme-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .theme-desc {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
     canvas { width: 100%; height: 180px; display: block; }
@@ -358,7 +527,7 @@
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      padding: 6px 0 env(safe-area-inset-bottom, 8px);
+      padding: 7px 0 env(safe-area-inset-bottom, 8px);
       z-index: 30;
     }
     nav.bottom-nav button {
@@ -373,55 +542,68 @@
       cursor: pointer;
       padding: 4px 0;
     }
-    nav.bottom-nav button.active { color: var(--primary-dark); font-weight: 700; }
-    nav.bottom-nav button span.icon { font-size: 19px; }
+    nav.bottom-nav button .nav-ico-wrap {
+      width: 34px;
+      height: 24px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+    }
+    nav.bottom-nav button.active {
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+    nav.bottom-nav button.active .nav-ico-wrap {
+      background: var(--primary-soft);
+    }
 
     .ai-box {
-      background: #f0fdf4;
-      border: 1px dashed #86efac;
+      background: var(--surface-tint);
+      border: 1px dashed var(--border-tint);
       border-radius: 12px;
       padding: 12px;
       margin-bottom: 12px;
     }
     .action-block {
-      background: #ffffff;
-      border: 1px solid #bbf7d0;
+      background: var(--card);
+      border: 1px solid var(--border-tint);
       border-radius: 10px;
-      padding: 8px 6px;
+      padding: 9px 6px;
       text-align: center;
       font-size: 12.5px;
       font-weight: 600;
-      color: #1f2937;
+      color: var(--text);
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 4px;
     }
     .action-block.ai-primary {
       background: var(--primary);
       border-color: var(--primary);
-      color: #ffffff;
+      color: var(--primary-text-on-btn);
     }
     .badge-pill {
       display: inline-block;
       font-size: 11px;
       padding: 2px 8px;
       border-radius: 999px;
-      background: #fce7f3;
-      color: #be185d;
-      margin-left: 4px;
+      background: var(--badge-period-bg);
+      color: var(--badge-period-text);
     }
     .badge-med {
-      background: #e0e7ff;
-      color: #3730a3;
+      background: var(--badge-med-bg);
+      color: var(--badge-med-text);
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(17, 24, 39, 0.58);
+      background: rgba(17, 24, 39, 0.52);
       display: none;
       align-items: center;
       justify-content: center;
@@ -432,18 +614,18 @@
     .modal-card {
       width: 100%;
       max-width: 410px;
-      background: #ffffff;
-      color: #1f2937;
-      border: 1px solid #e5e7eb;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
       border-radius: 16px;
       padding: 18px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
     }
     .modal-title {
       font-size: 16px;
       font-weight: 700;
       margin: 0 0 10px 0;
-      color: #111827;
+      color: var(--text);
       display: flex;
       align-items: center;
       gap: 6px;
@@ -451,7 +633,7 @@
     .modal-body-text {
       font-size: 14px;
       line-height: 1.6;
-      color: #374151;
+      color: var(--text);
       white-space: pre-line;
       margin: 0;
     }
@@ -473,18 +655,18 @@
       text-align: center;
     }
     .modal-btn-cancel {
-      border: 1px solid #d1d5db;
-      background: #f3f4f6;
-      color: #374151;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
     }
     .modal-btn-confirm {
       border: none;
-      background: #10b981;
-      color: #ffffff;
+      background: var(--primary);
+      color: var(--primary-text-on-btn);
     }
     .modal-btn-danger {
       border: none;
-      background: #ef4444;
+      background: var(--danger);
       color: #ffffff;
     }
   </style>
@@ -492,11 +674,20 @@
 <body>
 
 <header>
-  <h1>🥗 輕盈日記</h1>
+  <h1>
+    <span class="brand-mark">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+    </span>
+    <span>輕盈日記</span>
+  </h1>
   <div class="date-nav">
-    <button onclick="shiftDate(-1)">◀</button>
+    <button onclick="shiftDate(-1)" aria-label="前一天">
+      <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
     <input type="date" id="currentDateInput" onchange="onDateChange(this.value)" />
-    <button onclick="shiftDate(1)">▶</button>
+    <button onclick="shiftDate(1)" aria-label="後一天">
+      <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
   </div>
 </header>
 
@@ -515,7 +706,12 @@
 
     <div class="card">
       <div class="card-title">
-        <span>📒 今日熱量帳本</span>
+        <span class="card-title-left">
+          <span class="title-badge">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </span>
+          <span>今日熱量帳本</span>
+        </span>
         <span style="font-size:12px; color:var(--muted); font-weight:400;" id="tdeeHint">尚未填寫個人數值</span>
       </div>
 
@@ -542,8 +738,13 @@
 
     <div class="card">
       <div class="card-title">
-        <span>💧 今日水分攝取</span>
-        <span style="font-size:13px; color:#0284c7;" id="waterTotalText">0 / 2000 ml</span>
+        <span class="card-title-left">
+          <span class="title-badge">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+          </span>
+          <span>今日水分攝取</span>
+        </span>
+        <span style="font-size:13px; color:var(--primary-dark); font-weight:600;" id="waterTotalText">0 / 2000 ml</span>
       </div>
       <div class="water-bar-wrap">
         <div class="water-seg-pure" id="waterPureBar" style="width:0%"></div>
@@ -554,9 +755,18 @@
       </div>
 
       <div class="chip-row" id="drinkTypeChips">
-        <button class="chip active" data-type="純水" onclick="selectDrinkType(this)">💧 純水</button>
-        <button class="chip" data-type="無糖茶" onclick="selectDrinkType(this)">🍵 無糖純茶</button>
-        <button class="chip" data-type="黑咖啡" onclick="selectDrinkType(this)">☕ 黑咖啡</button>
+        <button class="chip active" data-type="純水" onclick="selectDrinkType(this)">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+          <span>純水</span>
+        </button>
+        <button class="chip" data-type="無糖茶" onclick="selectDrinkType(this)">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/></svg>
+          <span>無糖純茶</span>
+        </button>
+        <button class="chip" data-type="黑咖啡" onclick="selectDrinkType(this)">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+          <span>黑咖啡</span>
+        </button>
       </div>
 
       <div class="chip-row" id="containerChips"></div>
@@ -565,16 +775,26 @@
 
     <div class="card">
       <div class="card-title">
-        <span>📌 今日狀態快覽</span>
-        <button onclick="switchTab('body')" style="border:none; background:none; color:var(--primary-dark); font-size:12px; cursor:pointer;">前往記錄 →</button>
+        <span class="card-title-left">
+          <span class="title-badge">
+            <svg class="ico" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </span>
+          <span>今日狀態快覽</span>
+        </span>
+        <button onclick="switchTab('body')" style="border:none; background:none; color:var(--primary-dark); font-size:12px; font-weight:600; cursor:pointer;">前往記錄 →</button>
       </div>
       <div id="todayBodySummary" style="font-size:13px; color:var(--muted); line-height:1.6;"></div>
     </div>
 
     <div class="card">
       <div class="card-title">
-        <span>🍽️ 今日飲食時間軸</span>
-        <button onclick="switchTab('food')" style="border:none; background:none; color:var(--primary-dark); font-size:12px; cursor:pointer;">+ 新增食物</button>
+        <span class="card-title-left">
+          <span class="title-badge">
+            <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </span>
+          <span>今日飲食時間軸</span>
+        </span>
+        <button onclick="switchTab('food')" style="border:none; background:none; color:var(--primary-dark); font-size:12px; font-weight:600; cursor:pointer;">+ 新增食物</button>
       </div>
       <div id="todayFoodList"></div>
     </div>
@@ -585,11 +805,18 @@
   <section id="page-food" class="page">
 
     <div class="card">
-      <div class="card-title"><span>✏️ 新增飲食記錄</span></div>
+      <div class="card-title">
+        <span class="card-title-left">
+          <span class="title-badge">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </span>
+          <span>新增飲食記錄</span>
+        </span>
+      </div>
 
       <div class="toggle-row" style="padding-top:0; margin-bottom:8px; border-bottom:1px solid var(--border);">
         <div>
-          <div style="font-size:13.5px; font-weight:700;">🧪 協助計算營養素（碳水 / 纖維 / 蛋白 / 脂肪 / 糖分）</div>
+          <div style="font-size:13.5px; font-weight:700;">協助計算營養素（碳水 / 纖維 / 蛋白 / 脂肪 / 糖分）</div>
           <div style="font-size:11px; color:var(--muted);">開啟後可填寫或由 AI 帶入，並對照每日目標或上限（脂肪、糖分超標會變色）</div>
         </div>
         <label class="switch">
@@ -600,7 +827,7 @@
 
       <div id="macroTrackerSection" class="macro-panel" style="display:none;">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong style="font-size:13px;">📊 今日營養素累積對照</strong>
+          <strong style="font-size:13px;">今日營養素累積對照</strong>
           <span style="font-size:11px; color:var(--muted);" id="macroLimitHint"></span>
         </div>
         <div class="macro-summary-grid" id="macroSummaryGrid"></div>
@@ -619,11 +846,11 @@
             <input type="number" step="0.1" id="foodProteinInput" placeholder="0" inputmode="decimal" />
           </div>
           <div class="form-group" style="margin-bottom:6px;">
-            <label>脂肪 (g) <span style="color:#dc2626;">*超標變色</span></label>
+            <label>脂肪 (g) <span style="color:var(--danger);">*超標變色</span></label>
             <input type="number" step="0.1" id="foodFatInput" placeholder="0" inputmode="decimal" />
           </div>
           <div class="form-group" style="margin-bottom:0; grid-column: 1 / -1;">
-            <label>糖分 (g) <span style="color:#dc2626;">*超標變色</span></label>
+            <label>糖分 (g) <span style="color:var(--danger);">*超標變色</span></label>
             <input type="number" step="0.1" id="foodSugarInput" placeholder="0" inputmode="decimal" />
           </div>
         </div>
@@ -672,27 +899,34 @@
     </div>
 
     <div class="card">
-      <div class="card-title"><span>✨ 拍照 / 相簿 / AI 計算</span></div>
+      <div class="card-title">
+        <span class="card-title-left">
+          <span class="title-badge">
+            <svg class="ico" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+          </span>
+          <span>拍照 / 相簿 / AI 計算</span>
+        </span>
+      </div>
       <div class="ai-box">
-        <div style="font-size:12px; color:#166534; margin-bottom:8px;" id="aiStatusHint">
+        <div style="font-size:12px; color:var(--primary-dark); margin-bottom:8px;" id="aiStatusHint">
           可先「拍照」或從「相簿」挑照片，或直接填好品名與公克數，再按「AI 計算」！
         </div>
 
         <div class="row-3">
           <label class="action-block" style="cursor:pointer;">
-            <span>📷</span>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
             <span>拍照</span>
             <input type="file" id="foodCameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handlePhotoSelected(this)" />
           </label>
 
           <label class="action-block" style="cursor:pointer;">
-            <span>🖼️</span>
+            <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
             <span>相簿</span>
             <input type="file" id="foodGalleryInput" accept="image/*" style="display:none;" onchange="handlePhotoSelected(this)" />
           </label>
 
           <button type="button" class="action-block ai-primary" id="aiCalcBtn" onclick="runAiCalorieCalc()">
-            <span>🤖</span>
+            <svg class="ico" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
             <span>AI 計算</span>
           </button>
         </div>
@@ -705,7 +939,7 @@
 
       <div class="form-group" style="margin-bottom:0;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <label style="margin:0;">⚡ 我的常用餐點（點一下直接加入）</label>
+          <label style="margin:0;">我的常用餐點（點一下直接加入）</label>
           <button type="button" class="btn btn-outline btn-sm" id="toggleFavManageBtn" onclick="toggleFavManage()">編輯 / 刪除</button>
         </div>
         <div class="chip-row" id="favoriteFoodsList"></div>
@@ -719,7 +953,14 @@
   <section id="page-body" class="page">
 
     <div class="card">
-      <div class="card-title"><span>⚖️ 體重、額外活動與身體記錄</span></div>
+      <div class="card-title">
+        <span class="card-title-left">
+          <span class="title-badge">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M16 16c0 1.1-.9 2-2 2h-4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v8z"/><path d="M12 6V4"/><path d="M8 20h8"/></svg>
+          </span>
+          <span>體重、額外活動與身體記錄</span>
+        </span>
+      </div>
 
       <div class="row-2">
         <div class="form-group">
@@ -732,8 +973,11 @@
         </div>
       </div>
 
-      <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:12px; padding:12px; margin-bottom:12px;">
-        <div style="font-size:13.5px; font-weight:700; color:#166534; margin-bottom:8px;">🏃 額外活動消耗（計入當天總消耗 TDEE）</div>
+      <div style="background:var(--surface-tint); border:1px solid var(--border-tint); border-radius:12px; padding:12px; margin-bottom:12px;">
+        <div style="font-size:13.5px; font-weight:700; color:var(--primary-dark); margin-bottom:8px; display:flex; align-items:center; gap:6px;">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span>額外活動消耗（計入當天總消耗 TDEE）</span>
+        </div>
         <div class="row-2">
           <div class="form-group" style="margin-bottom:8px;">
             <label>額外消耗熱量 (kcal)</label>
@@ -744,24 +988,27 @@
             <input type="text" id="activityNoteInput" placeholder="例：5000步、爬5樓" oninput="autoCalcExtraBurnFromNote()" />
           </div>
         </div>
-        <div style="font-size:12px; color:#15803d;" id="liveBodyLedgerPreview">
+        <div style="font-size:12px; color:var(--primary-dark);" id="liveBodyLedgerPreview">
           填寫體重與設定後可即時試算 BMR / TDEE
         </div>
       </div>
 
       <div style="border-top:1px solid var(--border); padding-top:12px; margin-top:4px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <span style="font-size:14px; font-weight:700;">💊 今日使用藥物 / 保健品（可多選）</span>
+          <span style="font-size:14px; font-weight:700; display:inline-flex; align-items:center; gap:6px;">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+            <span>今日使用藥物 / 保健品（可多選）</span>
+          </span>
           <button type="button" class="btn btn-outline btn-sm" onclick="toggleAddMedPresetBox()">+ 管理常用項目</button>
         </div>
 
-        <div id="addMedPresetBox" style="display:none; background:var(--bg); padding:10px; border-radius:10px; margin-bottom:10px;">
+        <div id="addMedPresetBox" style="display:none; background:var(--surface-soft); padding:10px; border-radius:10px; margin-bottom:10px;">
           <div style="font-size:12px; font-weight:600; margin-bottom:6px;">新增常備項目（會出現在每日勾選清單中）</div>
           <div class="row-2" style="margin-bottom:6px;">
             <select id="newMedCategory">
-              <option value="保健品">🌿 保健品</option>
-              <option value="處方/看診藥">💊 處方/看診藥</option>
-              <option value="其他療程">💉 其他療程</option>
+              <option value="保健品">保健品</option>
+              <option value="處方/看診藥">處方/看診藥</option>
+              <option value="其他療程">其他療程</option>
             </select>
             <input type="text" id="newMedTitle" placeholder="名稱，如：B群、感冒藥" />
           </div>
@@ -781,7 +1028,7 @@
 
       <div class="toggle-row" style="border-top:1px solid var(--border); padding-top:10px; margin-bottom:10px;">
         <div>
-          <div style="font-size:14px; font-weight:600;">🩸 今日生理期（選填）</div>
+          <div style="font-size:14px; font-weight:600;">今日生理期（選填）</div>
           <div style="font-size:11px; color:var(--muted);">勾選後會在趨勢圖標記，方便對照水腫波動</div>
         </div>
         <label class="switch">
@@ -795,14 +1042,26 @@
 
     <div class="card">
       <div class="card-title">
-        <span>📈 近期體重變化趨勢</span>
-        <span style="font-size:11px; color:var(--muted);">粉底=生理期 · 紫點=有用藥</span>
+        <span class="card-title-left">
+          <span class="title-badge">
+            <svg class="ico" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </span>
+          <span>近期體重變化趨勢</span>
+        </span>
+        <span style="font-size:11px; color:var(--muted);">粉底=生理期 · 藍點=有用藥</span>
       </div>
       <canvas id="weightChart" width="500" height="200"></canvas>
     </div>
 
     <div class="card">
-      <div class="card-title"><span>📋 近期身體與赤字記錄明細</span></div>
+      <div class="card-title">
+        <span class="card-title-left">
+          <span class="title-badge">
+            <svg class="ico" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          </span>
+          <span>近期身體與赤字記錄明細</span>
+        </span>
+      </div>
       <div id="bodyHistoryList"></div>
     </div>
 
@@ -811,8 +1070,54 @@
   <!-- ==================== 分頁 4：個人設定與備份 ==================== -->
   <section id="page-settings" class="page">
 
+    <!-- 新增：介面風格與色票切換 -->
     <div class="card">
-      <div class="card-title"><span>🤖 AI 智慧算熱量設定（Gemini API Key）</span></div>
+      <div class="card-title">
+        <span class="card-title-left">
+          <span class="title-badge">
+            <svg class="ico" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          </span>
+          <span>介面風格與色票切換</span>
+        </span>
+      </div>
+      <div class="theme-grid" id="themeSelectorGrid">
+        <button type="button" class="theme-card" data-theme-val="default" onclick="selectAppTheme('default')">
+          <div class="theme-swatches">
+            <span class="theme-swatch" style="background:#f6f7f9;"></span>
+            <span class="theme-swatch" style="background:#10b981;"></span>
+            <span class="theme-swatch" style="background:#0ea5e9;"></span>
+            <span class="theme-swatch" style="background:#f59e0b;"></span>
+          </div>
+          <div class="theme-name">經典清新綠</div>
+          <div class="theme-desc">高對比白底 · 明快清晰</div>
+        </button>
+
+        <button type="button" class="theme-card" data-theme-val="pastel4" onclick="selectAppTheme('pastel4')">
+          <div class="theme-swatches">
+            <span class="theme-swatch" style="background:#ECEAD9;"></span>
+            <span class="theme-swatch" style="background:#D9E7D2;"></span>
+            <span class="theme-swatch" style="background:#A5E0D0;"></span>
+            <span class="theme-swatch" style="background:#BCC7A5;"></span>
+            <span class="theme-swatch" style="background:#99B2D9;"></span>
+          </div>
+          <div class="theme-name">溫柔粉彩 · 第 4 組</div>
+          <div class="theme-desc">蛋殼白與粉藍 · 柔和手帳風</div>
+        </button>
+      </div>
+      <div style="font-size:11px; color:var(--muted); margin-top:8px;">
+        點選卡片即可即時預覽並自動記住你的偏好配色。
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span class="card-title-left">
+          <span class="title-badge">
+            <svg class="ico" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+          </span>
+          <span>AI 智慧算熱量設定（Gemini API Key）</span>
+        </span>
+      </div>
       <p style="font-size:12px; color:var(--muted); margin-top:0; line-height:1.5;">
         貼上你在 Google AI Studio 申請的免費 API Key（<code>AIza...</code> 開頭），即可啟用<strong>拍照辨識</strong>與<strong>自動搜尋計算卡路里與營養素</strong>。金鑰僅儲存在你本機瀏覽器中。
       </p>
@@ -824,7 +1129,14 @@
     </div>
 
     <div class="card">
-      <div class="card-title"><span>🎯 身體數值與熱量赤字設定</span></div>
+      <div class="card-title">
+        <span class="card-title-left">
+          <span class="title-badge">
+            <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          </span>
+          <span>身體數值與熱量赤字設定</span>
+        </span>
+      </div>
       <div class="row-2">
         <div class="form-group">
           <label>生理性別</label>
@@ -876,13 +1188,20 @@
         </div>
       </div>
 
-      <div style="background:var(--bg); padding:10px 12px; border-radius:10px; font-size:13px; margin-bottom:12px; line-height:1.6;" id="calcPreviewText">
+      <div style="background:var(--surface-soft); padding:10px 12px; border-radius:10px; font-size:13px; margin-bottom:12px; line-height:1.6;" id="calcPreviewText">
         請填寫性別、年齡、身高與體重以計算基礎代謝 (BMR) 與 TDEE
       </div>
     </div>
 
     <div class="card">
-      <div class="card-title"><span>🧪 營養素每日目標與上限設定</span></div>
+      <div class="card-title">
+        <span class="card-title-left">
+          <span class="title-badge">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 9h4"/><path d="M10 3v6l-4 8a2 2 0 0 0 1.8 3h8.4a2 2 0 0 0 1.8-3l-4-8V3"/></svg>
+          </span>
+          <span>營養素每日目標與上限設定</span>
+        </span>
+      </div>
       <div class="row-2">
         <div class="form-group">
           <label>碳水化合物每日目標 (g)</label>
@@ -897,18 +1216,25 @@
           <input type="number" id="setProteinGoal" placeholder="例如 70" />
         </div>
         <div class="form-group">
-          <label>脂肪每日上限 (g) <span style="color:#dc2626;">*超標變色</span></label>
+          <label>脂肪每日上限 (g) <span style="color:var(--danger);">*超標變色</span></label>
           <input type="number" id="setFatLimit" placeholder="例如 50" />
         </div>
         <div class="form-group" style="grid-column: 1 / -1;">
-          <label>糖分每日上限 (g) <span style="color:#dc2626;">*超標變色</span></label>
+          <label>糖分每日上限 (g) <span style="color:var(--danger);">*超標變色</span></label>
           <input type="number" id="setSugarLimit" placeholder="例如 25" />
         </div>
       </div>
     </div>
 
     <div class="card">
-      <div class="card-title"><span>🛡️ 連續低攝取（防代謝適應）提醒</span></div>
+      <div class="card-title">
+        <span class="card-title-left">
+          <span class="title-badge">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </span>
+          <span>連續低攝取（防代謝適應）提醒</span>
+        </span>
+      </div>
       <div class="toggle-row">
         <span style="font-size:13px;">開啟連續低於安全線提醒</span>
         <label class="switch">
@@ -934,22 +1260,29 @@
     </div>
 
     <div class="card">
-      <div class="card-title"><span>🎨 自訂飲食顏色標籤名稱</span></div>
+      <div class="card-title">
+        <span class="card-title-left">
+          <span class="title-badge">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          </span>
+          <span>自訂飲食顏色標籤名稱</span>
+        </span>
+      </div>
       <div class="row-2">
         <div class="form-group">
-          <label>🟢 綠色代表</label>
+          <label><span class="dot" style="background:var(--c-green); vertical-align:-1px; margin-right:4px;"></span>第一類代表</label>
           <input type="text" id="tagGreenName" value="正餐主食" />
         </div>
         <div class="form-group">
-          <label>🟠 橘色代表</label>
+          <label><span class="dot" style="background:var(--c-orange); vertical-align:-1px; margin-right:4px;"></span>第二類代表</label>
           <input type="text" id="tagOrangeName" value="點心零食" />
         </div>
         <div class="form-group">
-          <label>🔵 藍色代表</label>
+          <label><span class="dot" style="background:var(--c-blue); vertical-align:-1px; margin-right:4px;"></span>第三類代表</label>
           <input type="text" id="tagBlueName" value="有熱量飲品" />
         </div>
         <div class="form-group">
-          <label>🟣 紫色代表</label>
+          <label><span class="dot" style="background:var(--c-purple); vertical-align:-1px; margin-right:4px;"></span>第四類代表</label>
           <input type="text" id="tagPurpleName" value="聚餐外食" />
         </div>
       </div>
@@ -957,18 +1290,32 @@
     </div>
 
     <div class="card">
-      <div class="card-title"><span>💾 資料備份與還原（本機安全鎖）</span></div>
+      <div class="card-title">
+        <span class="card-title-left">
+          <span class="title-badge">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          </span>
+          <span>資料備份與還原（本機安全鎖）</span>
+        </span>
+      </div>
       <p style="font-size:12px; color:var(--muted); margin-top:0;">
         資料目前儲存在此裝置的瀏覽器中。建議定期匯出備份檔保存，也可直接複製備份文字或貼上 JSON 還原，避免下載框亂碼或盲抽。
       </p>
       <div class="row-2" style="margin-bottom:8px;">
-        <button type="button" class="btn btn-outline" onclick="exportBackup()">⬇️ 匯出備份檔</button>
-        <label class="btn btn-outline" style="text-align:center; cursor:pointer;">
-          ⬆️ 匯入 JSON 檔
+        <button type="button" class="btn btn-outline" onclick="exportBackup()">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>匯出備份檔</span>
+        </button>
+        <label class="btn btn-outline" style="cursor:pointer;">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>匯入 JSON 檔</span>
           <input type="file" accept=".json" style="display:none;" onchange="importBackup(this)" />
         </label>
       </div>
-      <button type="button" class="btn btn-outline" style="font-size:13px; padding:8px;" onclick="openPasteImportModal()">📋 貼上備份文字還原</button>
+      <button type="button" class="btn btn-outline" style="font-size:13px; padding:8px;" onclick="openPasteImportModal()">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span>貼上備份文字還原</span>
+      </button>
     </div>
 
   </section>
@@ -990,14 +1337,14 @@
 <!-- 2. 備份內容檢視 / 一鍵複製彈窗 -->
 <div id="backupViewModal" class="modal-backdrop" onclick="onBackupViewBackdropClick(event)">
   <div class="modal-card" onclick="event.stopPropagation()">
-    <h3 class="modal-title">💾 備份資料內容</h3>
-    <p style="font-size:12.5px; color:#4b5563; margin:0 0 8px 0; line-height:1.5;">
+    <h3 class="modal-title">備份資料內容</h3>
+    <p style="font-size:12.5px; color:var(--muted); margin:0 0 8px 0; line-height:1.5;">
       若外層下載視窗顯示亂碼或按鈕空白，可直接按下方「一鍵複製」把內容存到記事本或雲端：
     </p>
     <textarea id="backupJsonTextarea" class="backup-area" readonly></textarea>
     <div class="modal-actions">
       <button type="button" class="modal-btn modal-btn-cancel" onclick="closeBackupViewModal()">關閉</button>
-      <button type="button" class="modal-btn modal-btn-confirm" onclick="copyBackupText()">📋 一鍵複製</button>
+      <button type="button" class="modal-btn modal-btn-confirm" onclick="copyBackupText()">一鍵複製</button>
     </div>
   </div>
 </div>
@@ -1005,8 +1352,8 @@
 <!-- 3. 貼上備份文字還原彈窗 -->
 <div id="pasteImportModal" class="modal-backdrop" onclick="onPasteImportBackdropClick(event)">
   <div class="modal-card" onclick="event.stopPropagation()">
-    <h3 class="modal-title">📋 貼上備份文字還原</h3>
-    <p style="font-size:12.5px; color:#4b5563; margin:0 0 8px 0; line-height:1.5;">
+    <h3 class="modal-title">貼上備份文字還原</h3>
+    <p style="font-size:12.5px; color:var(--muted); margin:0 0 8px 0; line-height:1.5;">
       請將先前匯出的 JSON 備份內容貼到下方框內：
     </p>
     <textarea id="pasteImportTextarea" class="backup-area" placeholder='{"settings": ...}'></textarea>
@@ -1020,7 +1367,7 @@
 <!-- 4. 修改常用餐點彈窗 -->
 <div id="favEditModal" class="modal-backdrop" onclick="onBackdropClick(event)">
   <div class="modal-card" onclick="event.stopPropagation()">
-    <h3 class="modal-title">✏️ 修改常用餐點</h3>
+    <h3 class="modal-title">修改常用餐點</h3>
     <div class="form-group">
       <label>餐點名稱</label>
       <input type="text" id="editFavNameInput" />
@@ -1044,16 +1391,28 @@
 
 <nav class="bottom-nav">
   <button class="active" id="nav-home" onclick="switchTab('home')">
-    <span class="icon">📊</span><span>今日總覽</span>
+    <span class="nav-ico-wrap">
+      <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+    </span>
+    <span>今日總覽</span>
   </button>
   <button id="nav-food" onclick="switchTab('food')">
-    <span class="icon">🍱</span><span>記飲食</span>
+    <span class="nav-ico-wrap">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+    </span>
+    <span>記飲食</span>
   </button>
   <button id="nav-body" onclick="switchTab('body')">
-    <span class="icon">⚖️</span><span>體重/用藥</span>
+    <span class="nav-ico-wrap">
+      <svg class="ico" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    </span>
+    <span>體重/用藥</span>
   </button>
   <button id="nav-settings" onclick="switchTab('settings')">
-    <span class="icon">⚙️</span><span>設定/備份</span>
+    <span class="nav-ico-wrap">
+      <svg class="ico" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+    </span>
+    <span>設定/備份</span>
   </button>
 </nav>
 
@@ -1062,6 +1421,7 @@
 
   const defaultData = {
     settings: {
+      theme: 'default',
       geminiApiKey: '',
       gender: 'female',
       age: '',
@@ -1108,7 +1468,32 @@
   let currentPhotoMime = null;
   let dialogResolveFn = null;
 
-  function showAppNotice(message, title = '💡 提示', okText = '我知道了') {
+  /* ==================== 主題切換邏輯 ==================== */
+  function applyAppTheme(themeName) {
+    const validTheme = themeName === 'pastel4' ? 'pastel4' : 'default';
+    if (validTheme === 'default') {
+      document.documentElement.removeAttribute('data-theme');
+      document.getElementById('metaThemeColor').setAttribute('content', '#ffffff');
+    } else {
+      document.documentElement.setAttribute('data-theme', validTheme);
+      document.getElementById('metaThemeColor').setAttribute('content', '#FCFBF7');
+    }
+
+    document.querySelectorAll('#themeSelectorGrid .theme-card').forEach(card => {
+      card.classList.toggle('active', card.dataset.themeVal === validTheme);
+    });
+  }
+
+  function selectAppTheme(themeName) {
+    appData.settings.theme = themeName;
+    applyAppTheme(themeName);
+    saveData();
+    if (document.getElementById('page-body').classList.contains('active')) {
+      renderWeightChart();
+    }
+  }
+
+  function showAppNotice(message, title = '提示', okText = '我知道了') {
     return new Promise(resolve => {
       dialogResolveFn = resolve;
       document.getElementById('appDialogTitle').textContent = title;
@@ -1126,7 +1511,7 @@
     });
   }
 
-  function showAppConfirm(message, title = '⚠️ 確認操作', okText = '確定刪除', isDanger = true) {
+  function showAppConfirm(message, title = '確認操作', okText = '確定刪除', isDanger = true) {
     return new Promise(resolve => {
       dialogResolveFn = resolve;
       document.getElementById('appDialogTitle').textContent = title;
@@ -1192,6 +1577,7 @@
   }
 
   function init() {
+    applyAppTheme(appData.settings.theme || 'default');
     document.getElementById('currentDateInput').value = selectedDate;
     populateHourSelect();
     loadSettingsToForm();
@@ -1229,6 +1615,7 @@
       renderMacroTracker();
     }
     if (tab === 'settings') {
+      applyAppTheme(appData.settings.theme || 'default');
       updateFormCalcPreview();
     }
   }
@@ -1236,9 +1623,9 @@
   function updateAiStatusHint() {
     const hint = document.getElementById('aiStatusHint');
     if (appData.settings.geminiApiKey) {
-      hint.innerHTML = '✅ <strong>Gemini AI 已連線：</strong>可點「拍照」或「相簿」選照，或直接填好品名與公克數，再按「AI 計算」帶入！';
+      hint.innerHTML = '<strong>Gemini AI 已連線：</strong>可點「拍照」或「相簿」選照，或直接填好品名與公克數，再按「AI 計算」帶入！';
     } else {
-      hint.innerHTML = '💡 尚未設定 Gemini Key（常見食材打字＋公克數可本地秒算；到「設定」貼上免費 Key 即可辨識照片與任意食物）。';
+      hint.innerHTML = '尚未設定 Gemini Key（常見食材打字＋公克數可本地秒算；到「設定」貼上免費 Key 即可辨識照片與任意食物）。';
     }
   }
 
@@ -1472,7 +1859,7 @@
     const sugarOver = sugarLimit !== null && totals.sugar > sugarLimit;
 
     document.getElementById('macroLimitHint').textContent =
-      (fatOver || sugarOver) ? '⚠️ 已超過每日上限' : '營養素累積統計';
+      (fatOver || sugarOver) ? '已超過每日上限' : '營養素累積統計';
 
     document.getElementById('macroSummaryGrid').innerHTML = `
       <div class="macro-box">
@@ -1681,7 +2068,7 @@
     const newCal = Number(document.getElementById('editFavCalInput').value);
 
     if (!newName || isNaN(newCal) || newCal <= 0) {
-      await showAppNotice('請填寫有效的餐點名稱與大於 0 的熱量喔！', '⚠️ 格式提醒');
+      await showAppNotice('請填寫有效的餐點名稱與大於 0 的熱量喔！', '格式提醒');
       return;
     }
 
@@ -1695,7 +2082,7 @@
   }
 
   async function deleteFavoriteFood(idx) {
-    const ok = await showAppConfirm(`確定要從常用餐點移除「${appData.favorites[idx].name}」嗎？`, '🗑️ 移除常用餐點');
+    const ok = await showAppConfirm(`確定要從常用餐點移除「${appData.favorites[idx].name}」嗎？`, '移除常用餐點');
     if (!ok) return;
     appData.favorites.splice(idx, 1);
     saveData();
@@ -1743,7 +2130,7 @@
     const sugar = macroEnabled ? (Number(document.getElementById('foodSugarInput').value) || 0) : 0;
 
     if (!name || isNaN(cal) || cal <= 0) {
-      await showAppNotice('請填寫食物名稱與有效的熱量數字喔！', '⚠️ 欄位未完成');
+      await showAppNotice('請填寫食物名稱與有效的熱量數字喔！', '欄位未完成');
       return;
     }
 
@@ -1903,7 +2290,7 @@
     const queryDesc = gramsInput > 0 ? `${textInput} ${gramsInput}g` : textInput;
 
     if (!textInput && !currentPhotoBase64) {
-      await showAppNotice('請先輸入食物名稱（可順便填公克數），或從「拍照／相簿」選取餐點照片喔！', '📷 缺少食物資訊');
+      await showAppNotice('請先輸入食物名稱（可順便填公克數），或從「拍照／相簿」選取餐點照片喔！', '缺少食物資訊');
       return;
     }
 
@@ -1926,14 +2313,14 @@
     }
 
     if (!apiKey) {
-      await showAppNotice('尚未設定 Gemini API Key，且內建表查無此品項。\n請到下方「設定/備份」貼上免費申請的 Gemini API Key，或直接手動輸入熱量即可！', '🔑 尚未設定 API Key');
+      await showAppNotice('尚未設定 Gemini API Key，且內建表查無此品項。\n請到下方「設定/備份」貼上免費申請的 Gemini API Key，或直接手動輸入熱量即可！', '尚未設定 API Key');
       return;
     }
 
     const btn = document.getElementById('aiCalcBtn');
     const origHtml = btn.innerHTML;
     btn.disabled = true;
-    btn.innerHTML = '<span>⚡</span><span>計算中</span>';
+    btn.innerHTML = '<span>計算中</span>';
 
     const wantMacro = !!appData.settings.macroEnabled;
     const promptText = wantMacro
@@ -1993,13 +2380,13 @@
       applyNutritionResult(result);
     } catch (err) {
       if (err.name === 'AbortError') {
-        await showAppNotice('AI 回應超過 8 秒（目前網路或伺服器較慢），已自動停止等待，你可以直接手動填寫熱量喔！', '⏱️ 連線逾時');
+        await showAppNotice('AI 回應超過 8 秒（目前網路或伺服器較慢），已自動停止等待，你可以直接手動填寫熱量喔！', '連線逾時');
       } else {
         const msg = err.message || '';
         if (msg.toLowerCase().includes('high demand') || msg.includes('503') || msg.includes('429')) {
-          await showAppNotice('Gemini 伺服器目前剛好高負載塞車，請稍後再試或先手動填寫熱量！', '🚦 伺服器忙碌中');
+          await showAppNotice('Gemini 伺服器目前剛好高負載塞車，請稍後再試或先手動填寫熱量！', '伺服器忙碌中');
         } else {
-          await showAppNotice('AI 計算失敗：' + msg, '❌ 計算失敗');
+          await showAppNotice('AI 計算失敗：' + msg, '計算失敗');
         }
       }
     } finally {
@@ -2073,7 +2460,7 @@
     const name = document.getElementById('newMedTitle').value.trim();
     const dose = document.getElementById('newMedDefaultDose').value.trim();
     if (!name) {
-      await showAppNotice('請輸入藥物或保健品名稱！', '⚠️ 請填寫名稱');
+      await showAppNotice('請輸入藥物或保健品名稱！', '請填寫名稱');
       return;
     }
     appData.medPresets.push({
@@ -2092,7 +2479,7 @@
     event.stopPropagation();
     const target = appData.medPresets.find(m => m.id === id);
     const label = target ? target.name : '這個項目';
-    const ok = await showAppConfirm(`確定要從常備清單移除「${label}」嗎？`, '🗑️ 移除常備項目');
+    const ok = await showAppConfirm(`確定要從常備清單移除「${label}」嗎？`, '移除常備項目');
     if (!ok) return;
     appData.medPresets = appData.medPresets.filter(m => m.id !== id);
     saveData();
@@ -2131,7 +2518,7 @@
             ${m.dose ? `<span style="font-size:12px; color:var(--muted);"> (${escapeHtml(m.dose)})</span>` : ''}
           </div>
           <div style="display:flex; align-items:center; gap:6px;">
-            <span style="font-size:16px;">${isChecked ? '✅' : '⬜'}</span>
+            <span style="font-size:13px; font-weight:700; color:${isChecked ? 'var(--primary-dark)' : 'var(--muted)'};">${isChecked ? '已服用' : '未勾選'}</span>
             <button type="button" class="del-btn" style="font-size:13px;" onclick="deleteMedPreset('${m.id}', event)">✕</button>
           </div>
         </div>
@@ -2161,7 +2548,7 @@
     saveData();
     renderAll();
     renderWeightChart();
-    await showAppNotice('已儲存 ' + selectedDate + ' 的身體與活動記錄！', '✅ 儲存成功', '太好了');
+    await showAppNotice('已儲存 ' + selectedDate + ' 的身體與活動記錄！', '儲存成功', '太好了');
   }
 
   function renderBodySection() {
@@ -2199,8 +2586,8 @@
     const checkedNames = appData.medPresets.filter(m => checkedIds.includes(m.id)).map(m => m.name);
     if (log.medNote) checkedNames.push(log.medNote);
 
-    summaryHtml += `藥物/保健品：${checkedNames.length ? `✅ ${escapeHtml(checkedNames.join('、'))}` : '未勾選'}`;
-    if (log.isPeriod) summaryHtml += ` <span class="badge-pill">🩸 生理期</span>`;
+    summaryHtml += `藥物/保健品：${checkedNames.length ? `${escapeHtml(checkedNames.join('、'))}` : '未勾選'}`;
+    if (log.isPeriod) summaryHtml += ` <span class="badge-pill">生理期</span>`;
     document.getElementById('todayBodySummary').innerHTML = summaryHtml;
 
     const dates = Object.keys(appData.bodyLogs).sort().reverse().slice(0, 14);
@@ -2278,6 +2665,13 @@
     const h = canvas.height;
     ctx.clearRect(0, 0, w, h);
 
+    const isPastel = appData.settings.theme === 'pastel4';
+    const lineColor = isPastel ? '#3B7366' : '#10b981';
+    const medDotColor = isPastel ? '#99B2D9' : '#4f46e5';
+    const periodShade = isPastel ? 'rgba(201, 107, 107, 0.14)' : 'rgba(236, 72, 153, 0.14)';
+    const gridColor = isPastel ? '#E2DFCE' : '#e5e7eb';
+    const labelColor = isPastel ? '#6C7670' : '#6b7280';
+
     const dates = Object.keys(appData.bodyLogs).sort().slice(-14);
     const points = dates.map(d => {
       const log = appData.bodyLogs[d];
@@ -2291,7 +2685,7 @@
     }).filter(p => p.weight !== null && p.weight !== undefined);
 
     if (points.length < 2) {
-      ctx.fillStyle = '#9ca3af';
+      ctx.fillStyle = labelColor;
       ctx.font = '14px sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('至少記錄 2 天體重後會顯示趨勢折線圖', w / 2, h / 2);
@@ -2311,13 +2705,13 @@
     points.forEach((p, i) => {
       if (p.isPeriod) {
         const x = getX(i);
-        ctx.fillStyle = 'rgba(236, 72, 153, 0.14)';
+        ctx.fillStyle = periodShade;
         ctx.fillRect(x - 12, padT, 24, plotH);
       }
     });
 
-    ctx.strokeStyle = '#e5e7eb';
-    ctx.fillStyle = '#6b7280';
+    ctx.strokeStyle = gridColor;
+    ctx.fillStyle = labelColor;
     ctx.font = '11px sans-serif';
     ctx.textAlign = 'right';
     [minW, (minW + maxW) / 2, maxW].forEach(val => {
@@ -2329,7 +2723,7 @@
       ctx.fillText(val.toFixed(1), padL - 6, y + 4);
     });
 
-    ctx.strokeStyle = '#10b981';
+    ctx.strokeStyle = lineColor;
     ctx.lineWidth = 2.5;
     ctx.beginPath();
     points.forEach((p, i) => {
@@ -2342,13 +2736,13 @@
     ctx.textAlign = 'center';
     points.forEach((p, i) => {
       const x = getX(i), y = getY(p.weight);
-      ctx.fillStyle = p.hasMed ? '#4f46e5' : '#10b981';
+      ctx.fillStyle = p.hasMed ? medDotColor : lineColor;
       ctx.beginPath();
       ctx.arc(x, y, p.hasMed ? 5 : 4, 0, Math.PI * 2);
       ctx.fill();
 
       if (i === 0 || i === points.length - 1 || i % 2 === 0) {
-        ctx.fillStyle = '#6b7280';
+        ctx.fillStyle = labelColor;
         ctx.fillText(p.date.slice(5), x, h - 8);
       }
     });
@@ -2380,7 +2774,7 @@
 
     if (consecutiveLow >= thresholdDays) {
       document.getElementById('lowIntakeText').innerHTML =
-        `💡 <strong>溫和提醒：</strong>你已連續 <strong>${consecutiveLow} 天</strong> 攝取低於安全基準線（${safeMin} kcal）。長期吃太少容易讓身體自動省電、日常活動量下降或更容易疲倦嘴饞，今天可以適度補充優質蛋白質與複合碳水喔！`;
+        `<strong>溫和提醒：</strong>你已連續 <strong>${consecutiveLow} 天</strong> 攝取低於安全基準線（${safeMin} kcal）。長期吃太少容易讓身體自動省電、日常活動量下降或更容易疲倦嘴饞，今天可以適度補充優質蛋白質與複合碳水喔！`;
       banner.classList.add('show');
     } else {
       banner.classList.remove('show');
@@ -2418,6 +2812,7 @@
 
   function loadSettingsToForm() {
     const s = appData.settings;
+    applyAppTheme(s.theme || 'default');
     document.getElementById('setGeminiKey').value = s.geminiApiKey || '';
     document.getElementById('setGender').value = s.gender || 'female';
     document.getElementById('setAge').value = s.age ?? '';
@@ -2446,6 +2841,7 @@
   async function saveSettings() {
     appData.settings = {
       ...appData.settings,
+      theme: appData.settings.theme || 'default',
       geminiApiKey: document.getElementById('setGeminiKey').value.trim(),
       gender: document.getElementById('setGender').value,
       age: document.getElementById('setAge').value ? Number(document.getElementById('setAge').value) : '',
@@ -2473,7 +2869,7 @@
     saveData();
     loadSettingsToForm();
     renderAll();
-    await showAppNotice('所有個人參數與標籤設定皆已儲存！', '✅ 設定已儲存', '完成');
+    await showAppNotice('所有個人參數、色票主題與標籤設定皆已儲存！', '設定已儲存', '完成');
   }
 
   function exportBackup() {
@@ -2509,9 +2905,9 @@
       } else {
         document.execCommand('copy');
       }
-      await showAppNotice('已將備份資料複製到剪貼簿！可以貼到記事本或雲端保存。', '📋 複製成功');
+      await showAppNotice('已將備份資料複製到剪貼簿！可以貼到記事本或雲端保存。', '複製成功');
     } catch (e) {
-      await showAppNotice('請長按上方備份文字框並選擇「全選 / 複製」即可保存。', '💡 手動複製提示');
+      await showAppNotice('請長按上方備份文字框並選擇「全選 / 複製」即可保存。', '手動複製提示');
     }
   }
 
@@ -2533,7 +2929,7 @@
   async function confirmPasteImport() {
     const raw = document.getElementById('pasteImportTextarea').value.trim();
     if (!raw) {
-      await showAppNotice('請先貼上備份 JSON 文字喔！', '⚠️ 內容空白');
+      await showAppNotice('請先貼上備份 JSON 文字喔！', '內容空白');
       return;
     }
     try {
@@ -2544,9 +2940,9 @@
       loadSettingsToForm();
       renderAll();
       closePasteImportModal();
-      await showAppNotice('備份資料已成功還原！', '✅ 還原成功', '太好了');
+      await showAppNotice('備份資料已成功還原！', '還原成功', '太好了');
     } catch (err) {
-      await showAppNotice('還原失敗：請確認貼上的是完整的 JSON 備份內容。', '❌ 還原失敗');
+      await showAppNotice('還原失敗：請確認貼上的是完整的 JSON 備份內容。', '還原失敗');
     }
   }
 
@@ -2561,9 +2957,9 @@
         saveData();
         loadSettingsToForm();
         renderAll();
-        await showAppNotice('備份資料已成功還原！', '✅ 還原成功', '太好了');
+        await showAppNotice('備份資料已成功還原！', '還原成功', '太好了');
       } catch (err) {
-        await showAppNotice('匯入失敗：請確認選擇的是正確的 JSON 備份檔。', '❌ 匯入失敗');
+        await showAppNotice('匯入失敗：請確認選擇的是正確的 JSON 備份檔。', '匯入失敗');
       }
       input.value = '';
     };
