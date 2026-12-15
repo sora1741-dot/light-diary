@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="theme-color" content="#ffffff" id="metaThemeColor" />
+  <meta name="theme-color" content="#F7F4EC" id="metaThemeColor" />
   <title>輕盈日記｜飲食與赤字控制</title>
   <style>
-    /* ==================== 預設主題：初始 ==================== */
+    /* ==================== 主題一：經典 ==================== */
     :root {
       --bg: #f6f7f9;
       --card: #ffffff;
@@ -43,8 +43,8 @@
       --med-checked-border: #6366f1;
     }
 
-    /* ==================== 主題二：綠色調 ==================== */
-    [data-theme="pastel4"] {
+    /* ==================== 主題二：柔綠 ==================== */
+    [data-theme="soft-green"] {
       --bg: #F6F5EE;
       --card: #FCFBF7;
       --surface-soft: #ECEAD9;
@@ -78,6 +78,41 @@
       --med-checked-border: #99B2D9;
     }
 
+    /* ==================== 主題三：薇 ==================== */
+    [data-theme="wei"] {
+      --bg: #F7F4EC;
+      --card: #FEFCF8;
+      --surface-soft: #F2ECE0;
+      --surface-tint: #FFFCE6;
+      --text: #3D332E;
+      --muted: #7C6B62;
+      --border: #E7DEC8;
+      --border-tint: #F5C89C;
+      --primary: #F5C89C;
+      --primary-dark: #8C583A;
+      --primary-soft: #FDF2E6;
+      --primary-text-on-btn: #3D291D;
+      --water-pure: #9DD5F8;
+      --water-other: #F5C89C;
+      --water-track: #EAF4FC;
+      --danger: #C95B74;
+      --danger-soft: #FBECEF;
+      --danger-border: #EAB4C0;
+      --warn-bg: #FFFCE6;
+      --warn-border: #EED99C;
+      --warn-text: #7A5C24;
+      --c-green: #9DD5F8;
+      --c-orange: #F5C89C;
+      --c-blue: #D7889A;
+      --c-purple: #A38573;
+      --badge-period-bg: #FBE8ED;
+      --badge-period-text: #9E475D;
+      --badge-med-bg: #EBF4FC;
+      --badge-med-text: #466B8A;
+      --med-checked-bg: #FDF2E6;
+      --med-checked-border: #D7889A;
+    }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
@@ -88,7 +123,6 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* 極簡線條圖示統一設定 */
     .ico {
       width: 17px;
       height: 17px;
@@ -101,7 +135,6 @@
       vertical-align: -3px;
     }
     .ico-sm { width: 14px; height: 14px; vertical-align: -2px; }
-    .ico-lg { width: 20px; height: 20px; }
     .title-badge {
       width: 28px;
       height: 28px;
@@ -233,7 +266,7 @@
       border-radius: 12px;
     }
     .cal-label { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
-    .cal-val { font-size: 18px; font-weight: 700; }
+    .cal-val { font-size: 17px; font-weight: 700; }
     .cal-val.over { color: var(--danger); }
     .cal-val.good { color: var(--primary-dark); }
 
@@ -378,15 +411,20 @@
       border-bottom: 1px solid var(--border);
     }
     .list-item:last-child { border-bottom: none; }
-    .item-main { display: flex; align-items: flex-start; gap: 10px; }
-    .del-btn {
+    .item-main { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+    .icon-action-btn {
       background: none;
       border: none;
       color: var(--muted);
-      font-size: 15px;
       cursor: pointer;
-      padding: 4px 8px;
+      padding: 5px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
+    .icon-action-btn:hover { background: var(--surface-soft); color: var(--primary-dark); }
+    .icon-action-btn.del:hover { color: var(--danger); }
     .edit-btn {
       background: none;
       border: none;
@@ -476,16 +514,91 @@
       color: var(--badge-med-text);
     }
 
-    /* 主題選擇卡片 */
+    /* 歷史檢視模式切換器與摺疊群組 */
+    .history-mode-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .mode-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+      border-radius: 9px;
+      padding: 6px 4px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.15s;
+    }
+    .mode-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary-dark);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+    .history-group {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .history-group:last-child { margin-bottom: 0; }
+    .history-group-header {
+      width: 100%;
+      border: none;
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .history-group-title {
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .history-group-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .history-group-body {
+      padding: 0 12px;
+      display: none;
+    }
+    .history-group.open .history-group-body {
+      display: block;
+    }
+    .caret-ico {
+      transition: transform 0.2s ease;
+      display: inline-flex;
+    }
+    .history-group.open .caret-ico {
+      transform: rotate(180deg);
+    }
+
     .theme-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
     }
     .theme-card {
       border: 1.5px solid var(--border);
       border-radius: 12px;
-      padding: 11px;
+      padding: 10px;
       background: var(--card);
       cursor: pointer;
       text-align: left;
@@ -498,12 +611,13 @@
     }
     .theme-swatches {
       display: flex;
-      gap: 4px;
-      margin-bottom: 7px;
+      gap: 3px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
     }
     .theme-swatch {
-      width: 16px;
-      height: 16px;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
       border: 1px solid rgba(0,0,0,0.08);
     }
@@ -513,9 +627,10 @@
       color: var(--text);
     }
     .theme-desc {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--muted);
       margin-top: 2px;
+      line-height: 1.35;
     }
 
     canvas { width: 100%; height: 180px; display: block; }
@@ -609,22 +724,25 @@
       justify-content: center;
       z-index: 80;
       padding: 18px;
+      overflow-y: auto;
     }
     .modal-backdrop.show { display: flex; }
     .modal-card {
       width: 100%;
-      max-width: 410px;
+      max-width: 430px;
       background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 18px;
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+      max-height: 88vh;
+      overflow-y: auto;
     }
     .modal-title {
       font-size: 16px;
       font-weight: 700;
-      margin: 0 0 10px 0;
+      margin: 0 0 12px 0;
       color: var(--text);
       display: flex;
       align-items: center;
@@ -744,14 +862,14 @@
           </span>
           <span>今日水分攝取</span>
         </span>
-        <span style="font-size:13px; color:var(--primary-dark); font-weight:600;" id="waterTotalText">0 / 2000 ml</span>
+        <span style="font-size:13px; color:var(--primary-dark); font-weight:600;" id="waterTotalText">0 / 2000.0 ml</span>
       </div>
       <div class="water-bar-wrap">
         <div class="water-seg-pure" id="waterPureBar" style="width:0%"></div>
         <div class="water-seg-other" id="waterOtherBar" style="width:0%"></div>
       </div>
       <div style="font-size:11px; color:var(--muted); margin-bottom:8px;" id="waterBreakdownText">
-        純水 0 ml · 無糖茶/黑咖啡 0 ml
+        純水 0.0 ml · 無糖茶/黑咖啡 0.0 ml
       </div>
 
       <div class="chip-row" id="drinkTypeChips">
@@ -835,23 +953,23 @@
         <div class="row-2" style="margin-top:10px; margin-bottom:0;">
           <div class="form-group" style="margin-bottom:6px;">
             <label>碳水化合物 (g)</label>
-            <input type="number" step="0.1" id="foodCarbsInput" placeholder="0" inputmode="decimal" />
+            <input type="number" step="0.1" id="foodCarbsInput" placeholder="0.0" inputmode="decimal" />
           </div>
           <div class="form-group" style="margin-bottom:6px;">
             <label>膳食纖維 (g)</label>
-            <input type="number" step="0.1" id="foodFiberInput" placeholder="0" inputmode="decimal" />
+            <input type="number" step="0.1" id="foodFiberInput" placeholder="0.0" inputmode="decimal" />
           </div>
           <div class="form-group" style="margin-bottom:6px;">
             <label>蛋白質 (g)</label>
-            <input type="number" step="0.1" id="foodProteinInput" placeholder="0" inputmode="decimal" />
+            <input type="number" step="0.1" id="foodProteinInput" placeholder="0.0" inputmode="decimal" />
           </div>
           <div class="form-group" style="margin-bottom:6px;">
             <label>脂肪 (g) <span style="color:var(--danger);">*超標變色</span></label>
-            <input type="number" step="0.1" id="foodFatInput" placeholder="0" inputmode="decimal" />
+            <input type="number" step="0.1" id="foodFatInput" placeholder="0.0" inputmode="decimal" />
           </div>
           <div class="form-group" style="margin-bottom:0; grid-column: 1 / -1;">
             <label>糖分 (g) <span style="color:var(--danger);">*超標變色</span></label>
-            <input type="number" step="0.1" id="foodSugarInput" placeholder="0" inputmode="decimal" />
+            <input type="number" step="0.1" id="foodSugarInput" placeholder="0.0" inputmode="decimal" />
           </div>
         </div>
       </div>
@@ -864,11 +982,11 @@
       <div class="row-2">
         <div class="form-group">
           <label>食物公克數 (g)（選填，獨立欄位）</label>
-          <input type="number" step="0.1" id="foodGramsInput" placeholder="例如：100" inputmode="decimal" />
+          <input type="number" step="0.1" id="foodGramsInput" placeholder="例如：100.0" inputmode="decimal" />
         </div>
         <div class="form-group">
           <label>熱量 (kcal) *</label>
-          <input type="number" id="foodCalInput" placeholder="自動帶入或手動填" inputmode="numeric" />
+          <input type="number" step="0.1" id="foodCalInput" placeholder="自動帶入或手動填" inputmode="decimal" />
         </div>
       </div>
 
@@ -902,7 +1020,7 @@
       <div class="card-title">
         <span class="card-title-left">
           <span class="title-badge">
-            <svg class="ico" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+            <svg class="ico" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275 1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
           </span>
           <span>拍照 / 相簿 / AI 計算</span>
         </span>
@@ -926,7 +1044,7 @@
           </label>
 
           <button type="button" class="action-block ai-primary" id="aiCalcBtn" onclick="runAiCalorieCalc()">
-            <svg class="ico" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+            <svg class="ico" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275 1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
             <span>AI 計算</span>
           </button>
         </div>
@@ -981,7 +1099,7 @@
         <div class="row-2">
           <div class="form-group" style="margin-bottom:8px;">
             <label>額外消耗熱量 (kcal)</label>
-            <input type="number" id="extraBurnInput" placeholder="0" inputmode="numeric" oninput="updateLiveBodyLedgerPreview()" />
+            <input type="number" step="0.1" id="extraBurnInput" placeholder="0.0" inputmode="decimal" oninput="updateLiveBodyLedgerPreview()" />
           </div>
           <div class="form-group" style="margin-bottom:8px;">
             <label>步數 / 樓層 / 運動備註</label>
@@ -1048,7 +1166,7 @@
           </span>
           <span>近期體重變化趨勢</span>
         </span>
-        <span style="font-size:11px; color:var(--muted);">粉底=生理期 · 藍點=有用藥</span>
+        <span style="font-size:11px; color:var(--muted);">粉底=生理期 · 標記點=有用藥</span>
       </div>
       <canvas id="weightChart" width="500" height="200"></canvas>
     </div>
@@ -1062,6 +1180,14 @@
           <span>近期身體與赤字記錄明細</span>
         </span>
       </div>
+
+      <div class="history-mode-bar" id="historyModeBar">
+        <button type="button" class="mode-btn active" data-mode="month" onclick="setHistoryViewMode('month')">按月</button>
+        <button type="button" class="mode-btn" data-mode="week" onclick="setHistoryViewMode('week')">按週</button>
+        <button type="button" class="mode-btn" data-mode="3months" onclick="setHistoryViewMode('3months')">近3個月</button>
+        <button type="button" class="mode-btn" data-mode="all" onclick="setHistoryViewMode('all')">全展開</button>
+      </div>
+
       <div id="bodyHistoryList"></div>
     </div>
 
@@ -1070,7 +1196,6 @@
   <!-- ==================== 分頁 4：個人設定與備份 ==================== -->
   <section id="page-settings" class="page">
 
-    <!-- 新增：介面風格與色票切換 -->
     <div class="card">
       <div class="card-title">
         <span class="card-title-left">
@@ -1088,11 +1213,11 @@
             <span class="theme-swatch" style="background:#0ea5e9;"></span>
             <span class="theme-swatch" style="background:#f59e0b;"></span>
           </div>
-          <div class="theme-name">經典清新綠</div>
-          <div class="theme-desc">高對比白底 · 明快清晰</div>
+          <div class="theme-name">經典</div>
+          <div class="theme-desc">清新綠高對比白底</div>
         </button>
 
-        <button type="button" class="theme-card" data-theme-val="pastel4" onclick="selectAppTheme('pastel4')">
+        <button type="button" class="theme-card" data-theme-val="soft-green" onclick="selectAppTheme('soft-green')">
           <div class="theme-swatches">
             <span class="theme-swatch" style="background:#ECEAD9;"></span>
             <span class="theme-swatch" style="background:#D9E7D2;"></span>
@@ -1100,12 +1225,24 @@
             <span class="theme-swatch" style="background:#BCC7A5;"></span>
             <span class="theme-swatch" style="background:#99B2D9;"></span>
           </div>
-          <div class="theme-name">溫柔粉彩 · 第 4 組</div>
-          <div class="theme-desc">蛋殼白與粉藍 · 柔和手帳風</div>
+          <div class="theme-name">柔綠</div>
+          <div class="theme-desc">蛋殼白與粉藍柔和風</div>
+        </button>
+
+        <button type="button" class="theme-card" data-theme-val="wei" onclick="selectAppTheme('wei')">
+          <div class="theme-swatches">
+            <span class="theme-swatch" style="background:#F5C89C;"></span>
+            <span class="theme-swatch" style="background:#9DD5F8;"></span>
+            <span class="theme-swatch" style="background:#D7889A;"></span>
+            <span class="theme-swatch" style="background:#FFFFC5;"></span>
+            <span class="theme-swatch" style="background:#A38573;"></span>
+          </div>
+          <div class="theme-name">薇</div>
+          <div class="theme-desc">杏粉珊瑚粉暖沙手帳</div>
         </button>
       </div>
       <div style="font-size:11px; color:var(--muted); margin-top:8px;">
-        點選卡片即可即時預覽並自動記住你的偏好配色。
+        點選卡片即可即時切換並自動記住你的偏好主題。
       </div>
     </div>
 
@@ -1113,7 +1250,7 @@
       <div class="card-title">
         <span class="card-title-left">
           <span class="title-badge">
-            <svg class="ico" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+            <svg class="ico" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275 1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
           </span>
           <span>AI 智慧算熱量設定（Gemini API Key）</span>
         </span>
@@ -1147,14 +1284,14 @@
         </div>
         <div class="form-group">
           <label>年齡</label>
-          <input type="number" id="setAge" placeholder="請輸入年齡" oninput="updateFormCalcPreview()" />
+          <input type="number" step="0.1" id="setAge" placeholder="請輸入年齡" oninput="updateFormCalcPreview()" />
         </div>
       </div>
 
       <div class="row-2">
         <div class="form-group">
           <label>身高 (cm)</label>
-          <input type="number" id="setHeight" placeholder="請輸入身高" oninput="updateFormCalcPreview()" />
+          <input type="number" step="0.1" id="setHeight" placeholder="請輸入身高" oninput="updateFormCalcPreview()" />
         </div>
         <div class="form-group">
           <label>初始 / 基準體重 (kg)</label>
@@ -1173,18 +1310,18 @@
         </div>
         <div class="form-group">
           <label>目標每日熱量赤字 (kcal)</label>
-          <input type="number" id="setDeficit" placeholder="例如 300" oninput="updateFormCalcPreview()" />
+          <input type="number" step="0.1" id="setDeficit" placeholder="例如 300.0" oninput="updateFormCalcPreview()" />
         </div>
       </div>
 
       <div class="row-2">
         <div class="form-group">
           <label>每日喝水目標 (ml)</label>
-          <input type="number" id="setWaterGoal" placeholder="例如 2000" />
+          <input type="number" step="0.1" id="setWaterGoal" placeholder="例如 2000.0" />
         </div>
         <div class="form-group">
           <label>自訂常用水杯容量 (ml)</label>
-          <input type="number" id="setCustomCup" placeholder="例如 300" />
+          <input type="number" step="0.1" id="setCustomCup" placeholder="例如 300.0" />
         </div>
       </div>
 
@@ -1205,23 +1342,23 @@
       <div class="row-2">
         <div class="form-group">
           <label>碳水化合物每日目標 (g)</label>
-          <input type="number" id="setCarbsGoal" placeholder="例如 150" />
+          <input type="number" step="0.1" id="setCarbsGoal" placeholder="例如 150.0" />
         </div>
         <div class="form-group">
           <label>膳食纖維每日目標 (g)</label>
-          <input type="number" id="setFiberGoal" placeholder="例如 25" />
+          <input type="number" step="0.1" id="setFiberGoal" placeholder="例如 25.0" />
         </div>
         <div class="form-group">
           <label>蛋白質每日目標 (g)</label>
-          <input type="number" id="setProteinGoal" placeholder="例如 70" />
+          <input type="number" step="0.1" id="setProteinGoal" placeholder="例如 70.0" />
         </div>
         <div class="form-group">
           <label>脂肪每日上限 (g) <span style="color:var(--danger);">*超標變色</span></label>
-          <input type="number" id="setFatLimit" placeholder="例如 50" />
+          <input type="number" step="0.1" id="setFatLimit" placeholder="例如 50.0" />
         </div>
         <div class="form-group" style="grid-column: 1 / -1;">
           <label>糖分每日上限 (g) <span style="color:var(--danger);">*超標變色</span></label>
-          <input type="number" id="setSugarLimit" placeholder="例如 25" />
+          <input type="number" step="0.1" id="setSugarLimit" placeholder="例如 25.0" />
         </div>
       </div>
     </div>
@@ -1245,7 +1382,7 @@
       <div class="row-2" style="margin-top:8px;">
         <div class="form-group">
           <label>最低安全熱量線 (kcal)</label>
-          <input type="number" id="setMinSafeCal" placeholder="留空則自動用 BMR" />
+          <input type="number" step="0.1" id="setMinSafeCal" placeholder="留空則自動用 BMR" />
         </div>
         <div class="form-group">
           <label>連續幾天觸發提醒</label>
@@ -1379,12 +1516,49 @@
       </div>
       <div class="form-group" style="margin-bottom:0;">
         <label>熱量 (kcal)</label>
-        <input type="number" id="editFavCalInput" inputmode="numeric" />
+        <input type="number" step="0.1" id="editFavCalInput" inputmode="decimal" />
       </div>
     </div>
     <div class="modal-actions">
       <button type="button" class="modal-btn modal-btn-cancel" onclick="closeFavEditModal()">取消</button>
       <button type="button" class="modal-btn modal-btn-confirm" onclick="confirmFavEdit()">確認修改</button>
+    </div>
+  </div>
+</div>
+
+<!-- 5. 編輯當日飲食紀錄彈窗（含更改分類標籤） -->
+<div id="foodEditModal" class="modal-backdrop" onclick="onFoodEditBackdropClick(event)">
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <h3 class="modal-title">編輯飲食記錄</h3>
+    <div class="form-group">
+      <label>食物 / 產品名稱 *</label>
+      <input type="text" id="editFoodNameInput" />
+    </div>
+    <div class="row-2">
+      <div class="form-group">
+        <label>公克數 (g，選填)</label>
+        <input type="number" step="0.1" id="editFoodGramsInput" inputmode="decimal" />
+      </div>
+      <div class="form-group">
+        <label>熱量 (kcal) *</label>
+        <input type="number" step="0.1" id="editFoodCalInput" inputmode="decimal" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>進食時間區段</label>
+      <select id="editFoodHourSelect"></select>
+    </div>
+    <div class="form-group">
+      <label>顏色分類標籤</label>
+      <div class="color-options" id="editFoodColorOptions"></div>
+    </div>
+    <div class="form-group" style="margin-bottom:0;">
+      <label>備註（選填）</label>
+      <input type="text" id="editFoodNoteInput" />
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="modal-btn modal-btn-cancel" onclick="closeFoodEditModal()">取消</button>
+      <button type="button" class="modal-btn modal-btn-confirm" onclick="confirmFoodEdit()">儲存修改</button>
     </div>
   </div>
 </div>
@@ -1421,7 +1595,7 @@
 
   const defaultData = {
     settings: {
-      theme: 'default',
+      theme: 'wei',
       geminiApiKey: '',
       gender: 'female',
       age: '',
@@ -1464,19 +1638,56 @@
   let selectedFoodColor = 'green';
   let isFavManageOpen = false;
   let editingFavIndex = null;
+  let editingFoodId = null;
+  let editingFoodColor = 'green';
+  let historyViewMode = 'month';
+  let collapsedGroups = {};
   let currentPhotoBase64 = null;
   let currentPhotoMime = null;
   let dialogResolveFn = null;
 
-  /* ==================== 主題切換邏輯 ==================== */
+  /* ==================== 數字格式化（統一小數點以下一位） ==================== */
+  function round1(n) {
+    const num = Number(n);
+    if (!isFinite(num)) return 0;
+    return Math.round(num * 10) / 10;
+  }
+
+  function fmt1(n) {
+    const num = Number(n);
+    if (!isFinite(num)) return '0.0';
+    const rounded = Math.round(num * 10) / 10;
+    return (Object.is(rounded, -0) ? 0 : rounded).toFixed(1);
+  }
+
+  function fmtSigned1(n) {
+    const num = Number(n);
+    if (!isFinite(num)) return '0.0';
+    const rounded = Math.round(num * 10) / 10;
+    const clean = Object.is(rounded, -0) ? 0 : rounded;
+    return (clean > 0 ? '+' : '') + clean.toFixed(1);
+  }
+
+  /* ==================== 主題切換邏輯（經典 / 柔綠 / 薇） ==================== */
+  function normalizeTheme(themeName) {
+    if (themeName === 'pastel4') return 'soft-green';
+    if (themeName === 'soft-green' || themeName === 'wei' || themeName === 'default') {
+      return themeName;
+    }
+    return 'wei';
+  }
+
   function applyAppTheme(themeName) {
-    const validTheme = themeName === 'pastel4' ? 'pastel4' : 'default';
+    const validTheme = normalizeTheme(themeName);
     if (validTheme === 'default') {
       document.documentElement.removeAttribute('data-theme');
       document.getElementById('metaThemeColor').setAttribute('content', '#ffffff');
-    } else {
-      document.documentElement.setAttribute('data-theme', validTheme);
+    } else if (validTheme === 'soft-green') {
+      document.documentElement.setAttribute('data-theme', 'soft-green');
       document.getElementById('metaThemeColor').setAttribute('content', '#FCFBF7');
+    } else {
+      document.documentElement.setAttribute('data-theme', 'wei');
+      document.getElementById('metaThemeColor').setAttribute('content', '#F7F4EC');
     }
 
     document.querySelectorAll('#themeSelectorGrid .theme-card').forEach(card => {
@@ -1485,8 +1696,9 @@
   }
 
   function selectAppTheme(themeName) {
-    appData.settings.theme = themeName;
-    applyAppTheme(themeName);
+    const validTheme = normalizeTheme(themeName);
+    appData.settings.theme = validTheme;
+    applyAppTheme(validTheme);
     saveData();
     if (document.getElementById('page-body').classList.contains('active')) {
       renderWeightChart();
@@ -1564,6 +1776,7 @@
         settings: {
           ...defaultData.settings,
           ...(parsed.settings || {}),
+          theme: normalizeTheme((parsed.settings || {}).theme || 'wei'),
           tags: { ...defaultData.settings.tags, ...((parsed.settings || {}).tags || {}) }
         }
       };
@@ -1577,7 +1790,7 @@
   }
 
   function init() {
-    applyAppTheme(appData.settings.theme || 'default');
+    applyAppTheme(appData.settings.theme);
     document.getElementById('currentDateInput').value = selectedDate;
     populateHourSelect();
     loadSettingsToForm();
@@ -1607,6 +1820,7 @@
     if (tab === 'body') {
       renderWeightChart();
       updateLiveBodyLedgerPreview();
+      renderBodyHistorySection();
     }
     if (tab === 'food') {
       const nowHour = new Date().getHours();
@@ -1615,7 +1829,7 @@
       renderMacroTracker();
     }
     if (tab === 'settings') {
-      applyAppTheme(appData.settings.theme || 'default');
+      applyAppTheme(appData.settings.theme);
       updateFormCalcPreview();
     }
   }
@@ -1647,9 +1861,9 @@
 
     let bmr = (10 * w) + (6.25 * height) - (5 * age);
     bmr += (gender === 'male') ? 5 : -161;
-    bmr = Math.round(bmr);
-    const baseTdee = Math.round(bmr * activity);
-    return { bmr, baseTdee, weightUsed: w };
+    bmr = round1(bmr);
+    const baseTdee = round1(bmr * activity);
+    return { bmr, baseTdee, weightUsed: round1(w) };
   }
 
   function getEffectiveWeightForDate(dateStr) {
@@ -1675,7 +1889,7 @@
     const profileCalc = computeBmrAndBaseTdee(effectiveWeight);
 
     const dayLog = appData.bodyLogs[selectedDate] || {};
-    const extraBurn = Number(dayLog.extraBurn) || 0;
+    const extraBurn = round1(Number(dayLog.extraBurn) || 0);
 
     if (!profileCalc) {
       return {
@@ -1685,16 +1899,16 @@
         extraBurn,
         totalDayTdee: null,
         targetCal: null,
-        safeMin: s.minSafeCal ? Number(s.minSafeCal) : null,
+        safeMin: s.minSafeCal ? round1(Number(s.minSafeCal)) : null,
         effectiveWeight
       };
     }
 
     const { bmr, baseTdee } = profileCalc;
-    const totalDayTdee = baseTdee + extraBurn;
-    const deficit = Number(s.deficit) || 0;
-    const targetCal = Math.max(800, totalDayTdee - deficit);
-    const safeMin = s.minSafeCal ? Number(s.minSafeCal) : bmr;
+    const totalDayTdee = round1(baseTdee + extraBurn);
+    const deficit = round1(Number(s.deficit) || 0);
+    const targetCal = round1(Math.max(800, totalDayTdee - deficit));
+    const safeMin = s.minSafeCal ? round1(Number(s.minSafeCal)) : bmr;
 
     return { hasProfile: true, bmr, baseTdee, extraBurn, totalDayTdee, targetCal, safeMin, effectiveWeight };
   }
@@ -1713,8 +1927,9 @@
       totalEaten += c;
       if (colorTotals[f.color] !== undefined) colorTotals[f.color] += c;
     });
+    totalEaten = round1(totalEaten);
 
-    document.getElementById('eatenCalDisplay').textContent = totalEaten;
+    document.getElementById('eatenCalDisplay').textContent = fmt1(totalEaten);
 
     const dayLog = appData.bodyLogs[selectedDate] || {};
     const actNoteStr = dayLog.activityNote ? `（${escapeHtml(dayLog.activityNote)}）` : '';
@@ -1732,24 +1947,24 @@
         </div>
       `;
     } else {
-      document.getElementById('tdeeHint').textContent = `BMR ${bmr} · 基礎TDEE ${baseTdee} (${effectiveWeight}kg)`;
-      document.getElementById('targetCalDisplay').textContent = targetCal;
+      document.getElementById('tdeeHint').textContent = `BMR ${fmt1(bmr)} · 基礎TDEE ${fmt1(baseTdee)} (${fmt1(effectiveWeight)}kg)`;
+      document.getElementById('targetCalDisplay').textContent = fmt1(targetCal);
 
-      const netDeficit = totalDayTdee - totalEaten;
+      const netDeficit = round1(totalDayTdee - totalEaten);
       const deficitBadge = document.getElementById('ledgerDeficitBadge');
-      deficitBadge.textContent = (netDeficit >= 0 ? '+' : '') + netDeficit;
+      deficitBadge.textContent = fmtSigned1(netDeficit);
       deficitBadge.className = 'cal-val ' + (netDeficit >= 0 ? 'good' : 'over');
 
       document.getElementById('dailyLedgerBox').innerHTML = `
-        <div class="ledger-row"><span>微調後基礎 TDEE</span><strong>${baseTdee.toLocaleString()} kcal</strong></div>
-        <div class="ledger-row"><span>額外活動消耗${actNoteStr}</span><strong>+${extraBurn.toLocaleString()} kcal</strong></div>
-        <div class="ledger-row"><span>當天總消耗 TDEE</span><strong>${totalDayTdee.toLocaleString()} kcal</strong></div>
-        <div class="ledger-row"><span>當天實際總攝取</span><strong>${totalEaten.toLocaleString()} kcal</strong></div>
+        <div class="ledger-row"><span>微調後基礎 TDEE</span><strong>${fmt1(baseTdee)} kcal</strong></div>
+        <div class="ledger-row"><span>額外活動消耗${actNoteStr}</span><strong>+${fmt1(extraBurn)} kcal</strong></div>
+        <div class="ledger-row"><span>當天總消耗 TDEE</span><strong>${fmt1(totalDayTdee)} kcal</strong></div>
+        <div class="ledger-row"><span>當天實際總攝取</span><strong>${fmt1(totalEaten)} kcal</strong></div>
         <div class="ledger-divider"></div>
         <div class="ledger-row">
-          <span>當天純赤字（${totalDayTdee} − ${totalEaten}）</span>
+          <span>當天純赤字（${fmt1(totalDayTdee)} − ${fmt1(totalEaten)}）</span>
           <span class="${netDeficit >= 0 ? 'ledger-deficit-pos' : 'ledger-deficit-neg'}">
-            ${netDeficit >= 0 ? '+' : ''}${netDeficit.toLocaleString()} kcal ${netDeficit >= 0 ? '赤字' : '盈餘'}
+            ${fmtSigned1(netDeficit)} kcal ${netDeficit >= 0 ? '赤字' : '盈餘'}
           </span>
         </div>
       `;
@@ -1768,7 +1983,7 @@
     const baseDenominator = Math.max(targetCal || 0, totalEaten, 1);
 
     Object.keys(colorTotals).forEach(key => {
-      const val = colorTotals[key];
+      const val = round1(colorTotals[key]);
       if (val > 0) {
         const seg = document.createElement('div');
         seg.className = 'seg';
@@ -1778,7 +1993,7 @@
       }
       const item = document.createElement('div');
       item.className = 'legend-item';
-      item.innerHTML = `<span class="dot" style="background:${colorMap[key]}"></span>${appData.settings.tags[key]}: ${val}`;
+      item.innerHTML = `<span class="dot" style="background:${colorMap[key]}"></span>${escapeHtml(appData.settings.tags[key])}: ${fmt1(val)}`;
       legend.appendChild(item);
     });
 
@@ -1787,13 +2002,13 @@
       foodListEl.innerHTML = `<div style="font-size:13px; color:var(--muted); text-align:center; padding:12px 0;">這天還沒有飲食記錄喔</div>`;
     } else {
       foodListEl.innerHTML = dayFoods.map(f => {
-        const gramsStr = f.grams ? ` · ${f.grams}g` : '';
+        const gramsStr = f.grams ? ` · ${fmt1(f.grams)}g` : '';
         const macroParts = [];
-        if (f.carbs) macroParts.push(`碳水${f.carbs}g`);
-        if (f.fiber) macroParts.push(`纖維${f.fiber}g`);
-        if (f.protein) macroParts.push(`蛋白${f.protein}g`);
-        if (f.fat) macroParts.push(`脂肪${f.fat}g`);
-        if (f.sugar) macroParts.push(`糖${f.sugar}g`);
+        if (Number(f.carbs)) macroParts.push(`碳水${fmt1(f.carbs)}g`);
+        if (Number(f.fiber)) macroParts.push(`纖維${fmt1(f.fiber)}g`);
+        if (Number(f.protein)) macroParts.push(`蛋白${fmt1(f.protein)}g`);
+        if (Number(f.fat)) macroParts.push(`脂肪${fmt1(f.fat)}g`);
+        if (Number(f.sugar)) macroParts.push(`糖${fmt1(f.sugar)}g`);
         const macroText = macroParts.length ? ` · ${macroParts.join(' ')}` : '';
 
         return `
@@ -1803,14 +2018,19 @@
               <div>
                 <div style="font-size:14px; font-weight:600;">${escapeHtml(f.name)}</div>
                 <div style="font-size:12px; color:var(--muted);">
-                  ${String(f.hour).padStart(2,'0')}:00-${String((Number(f.hour)+1)%24).padStart(2,'0')}:00 · ${appData.settings.tags[f.color]}${gramsStr}${macroText}
+                  ${String(f.hour).padStart(2,'0')}:00-${String((Number(f.hour)+1)%24).padStart(2,'0')}:00 · ${escapeHtml(appData.settings.tags[f.color])}${gramsStr}${macroText}
                   ${f.note ? ' · ' + escapeHtml(f.note) : ''}
                 </div>
               </div>
             </div>
-            <div style="display:flex; align-items:center; gap:4px;">
-              <strong style="font-size:14px;">${f.cal}</strong><span style="font-size:11px; color:var(--muted);">kcal</span>
-              <button class="del-btn" onclick="deleteFood('${f.id}')">✕</button>
+            <div style="display:flex; align-items:center; gap:2px; flex-shrink:0;">
+              <strong style="font-size:14px; margin-right:2px;">${fmt1(f.cal)}</strong><span style="font-size:11px; color:var(--muted); margin-right:2px;">kcal</span>
+              <button type="button" class="icon-action-btn" title="編輯" aria-label="編輯飲食" onclick="openFoodEditModal('${f.id}')">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              </button>
+              <button type="button" class="icon-action-btn del" title="刪除" aria-label="刪除飲食" onclick="deleteFood('${f.id}')">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
             </div>
           </div>
         `;
@@ -1824,6 +2044,94 @@
     renderMacroTracker();
     updateAiStatusHint();
     checkLowIntakeAlert(safeMin);
+  }
+
+  /* ==================== 編輯當日飲食紀錄 ==================== */
+  function openFoodEditModal(foodId) {
+    const target = appData.foods.find(f => f.id === foodId);
+    if (!target) return;
+    editingFoodId = foodId;
+    editingFoodColor = target.color || 'green';
+
+    document.getElementById('editFoodNameInput').value = target.name || '';
+    document.getElementById('editFoodGramsInput').value = target.grams ?? '';
+    document.getElementById('editFoodCalInput').value = target.cal ?? '';
+    document.getElementById('editFoodNoteInput').value = target.note || '';
+
+    const editHourSel = document.getElementById('editFoodHourSelect');
+    let hHtml = '';
+    for (let h = 0; h < 24; h++) {
+      const next = (h + 1) % 24;
+      const label = `${String(h).padStart(2,'0')}:00 - ${String(next).padStart(2,'0')}:00`;
+      hHtml += `<option value="${h}" ${h === Number(target.hour) ? 'selected' : ''}>${label}</option>`;
+    }
+    editHourSel.innerHTML = hHtml;
+
+    renderEditFoodColorOptions();
+    document.getElementById('foodEditModal').classList.add('show');
+  }
+
+  function renderEditFoodColorOptions() {
+    const tags = appData.settings.tags;
+    const colors = [
+      { key: 'green', hex: 'var(--c-green)' },
+      { key: 'orange', hex: 'var(--c-orange)' },
+      { key: 'blue', hex: 'var(--c-blue)' },
+      { key: 'purple', hex: 'var(--c-purple)' }
+    ];
+    document.getElementById('editFoodColorOptions').innerHTML = colors.map(c => `
+      <div class="color-opt ${editingFoodColor === c.key ? 'selected' : ''}" onclick="selectEditFoodColor('${c.key}')">
+        <span class="dot" style="background:${c.hex}"></span>
+        <span>${escapeHtml(tags[c.key])}</span>
+      </div>
+    `).join('');
+  }
+
+  function selectEditFoodColor(key) {
+    editingFoodColor = key;
+    renderEditFoodColorOptions();
+  }
+
+  function closeFoodEditModal() {
+    editingFoodId = null;
+    document.getElementById('foodEditModal').classList.remove('show');
+  }
+
+  function onFoodEditBackdropClick(event) {
+    if (event.target && event.target.id === 'foodEditModal') {
+      closeFoodEditModal();
+    }
+  }
+
+  async function confirmFoodEdit() {
+    if (!editingFoodId) return;
+    const idx = appData.foods.findIndex(f => f.id === editingFoodId);
+    if (idx < 0) return;
+
+    const name = document.getElementById('editFoodNameInput').value.trim();
+    const gramsRaw = document.getElementById('editFoodGramsInput').value.trim();
+    const cal = Number(document.getElementById('editFoodCalInput').value);
+    const hour = Number(document.getElementById('editFoodHourSelect').value);
+    const note = document.getElementById('editFoodNoteInput').value.trim();
+
+    if (!name || isNaN(cal) || cal <= 0) {
+      await showAppNotice('請填寫食物名稱與大於 0 的熱量數字喔！', '格式提醒');
+      return;
+    }
+
+    appData.foods[idx] = {
+      ...appData.foods[idx],
+      name,
+      grams: gramsRaw ? round1(Number(gramsRaw)) : null,
+      cal: round1(cal),
+      hour,
+      color: editingFoodColor,
+      note
+    };
+
+    saveData();
+    closeFoodEditModal();
+    renderAll();
   }
 
   function toggleMacroMode() {
@@ -1849,11 +2157,17 @@
       totals.sugar += Number(f.sugar) || 0;
     });
 
-    const carbsGoal = Number(s.carbsGoal) || null;
-    const fiberGoal = Number(s.fiberGoal) || null;
-    const proteinGoal = Number(s.proteinGoal) || null;
-    const fatLimit = Number(s.fatLimit) || null;
-    const sugarLimit = Number(s.sugarLimit) || null;
+    totals.carbs = round1(totals.carbs);
+    totals.fiber = round1(totals.fiber);
+    totals.protein = round1(totals.protein);
+    totals.fat = round1(totals.fat);
+    totals.sugar = round1(totals.sugar);
+
+    const carbsGoal = s.carbsGoal ? round1(Number(s.carbsGoal)) : null;
+    const fiberGoal = s.fiberGoal ? round1(Number(s.fiberGoal)) : null;
+    const proteinGoal = s.proteinGoal ? round1(Number(s.proteinGoal)) : null;
+    const fatLimit = s.fatLimit ? round1(Number(s.fatLimit)) : null;
+    const sugarLimit = s.sugarLimit ? round1(Number(s.sugarLimit)) : null;
 
     const fatOver = fatLimit !== null && totals.fat > fatLimit;
     const sugarOver = sugarLimit !== null && totals.sugar > sugarLimit;
@@ -1864,39 +2178,35 @@
     document.getElementById('macroSummaryGrid').innerHTML = `
       <div class="macro-box">
         <div class="macro-name">碳水化合物</div>
-        <div class="macro-val">${round1(totals.carbs)} g</div>
-        <div class="macro-target">${carbsGoal ? `目標 ${carbsGoal} g` : '未設目標'}</div>
+        <div class="macro-val">${fmt1(totals.carbs)} g</div>
+        <div class="macro-target">${carbsGoal !== null ? `目標 ${fmt1(carbsGoal)} g` : '未設目標'}</div>
       </div>
       <div class="macro-box">
         <div class="macro-name">膳食纖維</div>
-        <div class="macro-val">${round1(totals.fiber)} g</div>
-        <div class="macro-target">${fiberGoal ? `目標 ${fiberGoal} g` : '未設目標'}</div>
+        <div class="macro-val">${fmt1(totals.fiber)} g</div>
+        <div class="macro-target">${fiberGoal !== null ? `目標 ${fmt1(fiberGoal)} g` : '未設目標'}</div>
       </div>
       <div class="macro-box">
         <div class="macro-name">蛋白質</div>
-        <div class="macro-val">${round1(totals.protein)} g</div>
-        <div class="macro-target">${proteinGoal ? `目標 ${proteinGoal} g` : '未設目標'}</div>
+        <div class="macro-val">${fmt1(totals.protein)} g</div>
+        <div class="macro-target">${proteinGoal !== null ? `目標 ${fmt1(proteinGoal)} g` : '未設目標'}</div>
       </div>
       <div class="macro-box ${fatOver ? 'over-limit' : ''}">
         <div class="macro-name">脂肪</div>
-        <div class="macro-val">${round1(totals.fat)} g</div>
-        <div class="macro-target">${fatOver ? `超標 +${round1(totals.fat - fatLimit)}g (上限${fatLimit}g)` : (fatLimit ? `上限 ${fatLimit} g` : '未設上限')}</div>
+        <div class="macro-val">${fmt1(totals.fat)} g</div>
+        <div class="macro-target">${fatOver ? `超標 +${fmt1(totals.fat - fatLimit)}g (上限${fmt1(fatLimit)}g)` : (fatLimit !== null ? `上限 ${fmt1(fatLimit)} g` : '未設上限')}</div>
       </div>
       <div class="macro-box ${sugarOver ? 'over-limit' : ''}" style="grid-column: 1 / -1;">
         <div class="macro-name">糖分</div>
-        <div class="macro-val">${round1(totals.sugar)} g</div>
-        <div class="macro-target">${sugarOver ? `超標 +${round1(totals.sugar - sugarLimit)}g (上限${sugarLimit}g)` : (sugarLimit ? `上限 ${sugarLimit} g` : '未設上限')}</div>
+        <div class="macro-val">${fmt1(totals.sugar)} g</div>
+        <div class="macro-target">${sugarOver ? `超標 +${fmt1(totals.sugar - sugarLimit)}g (上限${fmt1(sugarLimit)}g)` : (sugarLimit !== null ? `上限 ${fmt1(sugarLimit)} g` : '未設上限')}</div>
       </div>
     `;
   }
 
-  function round1(n) {
-    return Math.round(Number(n) * 10) / 10;
-  }
-
   function renderWater() {
-    const goal = Number(appData.settings.waterGoal) || 2000;
-    const customCup = Number(appData.settings.customCup) || 300;
+    const goal = round1(Number(appData.settings.waterGoal) || 2000);
+    const customCup = round1(Number(appData.settings.customCup) || 300);
     const containers = [
       { label: '小杯', ml: 150 },
       { label: '一般杯', ml: 250 },
@@ -1906,27 +2216,29 @@
     ];
 
     document.getElementById('containerChips').innerHTML = containers.map(c =>
-      `<button class="chip" onclick="addWater('${c.label}', ${c.ml})">+ ${c.label} (${c.ml}ml)</button>`
+      `<button class="chip" onclick="addWater('${escapeHtml(c.label)}', ${c.ml})">+ ${escapeHtml(c.label)} (${fmt1(c.ml)}ml)</button>`
     ).join('');
 
     const dayWaters = appData.waters.filter(w => w.date === selectedDate);
     let pureMl = 0, otherMl = 0;
     dayWaters.forEach(w => {
-      if (w.type === '純水') pureMl += Number(w.ml);
-      else otherMl += Number(w.ml);
+      if (w.type === '純水') pureMl += Number(w.ml) || 0;
+      else otherMl += Number(w.ml) || 0;
     });
-    const totalMl = pureMl + otherMl;
+    pureMl = round1(pureMl);
+    otherMl = round1(otherMl);
+    const totalMl = round1(pureMl + otherMl);
 
-    document.getElementById('waterTotalText').textContent = `${totalMl} / ${goal} ml`;
+    document.getElementById('waterTotalText').textContent = `${fmt1(totalMl)} / ${fmt1(goal)} ml`;
     document.getElementById('waterPureBar').style.width = Math.min(100, (pureMl / goal * 100)) + '%';
     document.getElementById('waterOtherBar').style.width = Math.min(100 - Math.min(100, (pureMl / goal * 100)), (otherMl / goal * 100)) + '%';
-    document.getElementById('waterBreakdownText').textContent = `純水 ${pureMl} ml · 無糖茶/黑咖啡 ${otherMl} ml`;
+    document.getElementById('waterBreakdownText').textContent = `純水 ${fmt1(pureMl)} ml · 無糖茶/黑咖啡 ${fmt1(otherMl)} ml`;
 
     const wList = document.getElementById('waterHistoryList');
     wList.innerHTML = dayWaters.length === 0 ? '' : dayWaters.slice().reverse().map(w => `
       <div class="list-item" style="padding:6px 0; font-size:12px;">
-        <span>${w.time} · <strong>${w.type}</strong> (${w.label})</span>
-        <span>${w.ml} ml <button class="del-btn" style="font-size:13px;" onclick="deleteWater('${w.id}')">✕</button></span>
+        <span>${escapeHtml(w.time)} · <strong>${escapeHtml(w.type)}</strong> (${escapeHtml(w.label)})</span>
+        <span>${fmt1(w.ml)} ml <button class="icon-action-btn del" style="display:inline-flex;" onclick="deleteWater('${w.id}')">✕</button></span>
       </div>
     `).join('');
   }
@@ -1945,7 +2257,7 @@
       date: selectedDate,
       type: selectedDrinkType,
       label,
-      ml,
+      ml: round1(ml),
       time
     });
     saveData();
@@ -2008,26 +2320,26 @@
     }
 
     container.innerHTML = appData.favorites.map((fav, idx) => {
-      const gLabel = fav.grams ? ` ${fav.grams}g` : '';
+      const gLabel = fav.grams ? ` ${fmt1(fav.grams)}g` : '';
       return `
         <button class="chip" onclick="addFavoriteFood(${idx})">
           <span class="dot" style="background:${colorMap[fav.color || 'green']}; width:8px; height:8px;"></span>
-          ${escapeHtml(fav.name)}${escapeHtml(gLabel)} (${fav.cal}kcal)
+          ${escapeHtml(fav.name)}${escapeHtml(gLabel)} (${fmt1(fav.cal)}kcal)
         </button>
       `;
     }).join('');
 
     manageList.innerHTML = appData.favorites.map((fav, idx) => {
-      const gLabel = fav.grams ? ` · ${fav.grams}g` : '';
+      const gLabel = fav.grams ? ` · ${fmt1(fav.grams)}g` : '';
       return `
         <div class="list-item" style="padding:6px 0;">
           <div style="display:flex; align-items:center; gap:6px; font-size:13px;">
             <span class="dot" style="background:${colorMap[fav.color || 'green']}"></span>
-            <span>${escapeHtml(fav.name)}${escapeHtml(gLabel)}（${fav.cal} kcal）</span>
+            <span>${escapeHtml(fav.name)}${escapeHtml(gLabel)}（${fmt1(fav.cal)} kcal）</span>
           </div>
           <div>
             <button type="button" class="edit-btn" onclick="editFavoriteFood(${idx})">修改</button>
-            <button type="button" class="del-btn" onclick="deleteFavoriteFood(${idx})">✕</button>
+            <button type="button" class="icon-action-btn del" style="display:inline-flex;" onclick="deleteFavoriteFood(${idx})">✕</button>
           </div>
         </div>
       `;
@@ -2073,8 +2385,8 @@
     }
 
     appData.favorites[editingFavIndex].name = newName;
-    appData.favorites[editingFavIndex].grams = gramsRaw ? Number(gramsRaw) : '';
-    appData.favorites[editingFavIndex].cal = newCal;
+    appData.favorites[editingFavIndex].grams = gramsRaw ? round1(Number(gramsRaw)) : '';
+    appData.favorites[editingFavIndex].cal = round1(newCal);
 
     saveData();
     closeFavEditModal();
@@ -2099,13 +2411,13 @@
       hour,
       color: fav.color || 'green',
       name: fav.name,
-      grams: fav.grams ? Number(fav.grams) : null,
-      cal: Number(fav.cal),
-      carbs: Number(fav.carbs) || 0,
-      fiber: Number(fav.fiber) || 0,
-      protein: Number(fav.protein) || 0,
-      fat: Number(fav.fat) || 0,
-      sugar: Number(fav.sugar) || 0,
+      grams: fav.grams ? round1(Number(fav.grams)) : null,
+      cal: round1(Number(fav.cal)),
+      carbs: round1(Number(fav.carbs) || 0),
+      fiber: round1(Number(fav.fiber) || 0),
+      protein: round1(Number(fav.protein) || 0),
+      fat: round1(Number(fav.fat) || 0),
+      sugar: round1(Number(fav.sugar) || 0),
       note: '常用快選'
     });
     saveData();
@@ -2116,26 +2428,26 @@
   async function addFoodEntry() {
     const name = document.getElementById('foodNameInput').value.trim();
     const gramsRaw = document.getElementById('foodGramsInput').value.trim();
-    const grams = gramsRaw ? Number(gramsRaw) : null;
-    const cal = Number(document.getElementById('foodCalInput').value);
+    const grams = gramsRaw ? round1(Number(gramsRaw)) : null;
+    const cal = round1(Number(document.getElementById('foodCalInput').value));
     const hour = Number(document.getElementById('foodHourSelect').value);
     let note = document.getElementById('foodNoteInput').value.trim();
     const saveFav = document.getElementById('saveAsFavoriteCheck').checked;
 
     const macroEnabled = !!appData.settings.macroEnabled;
-    const carbs = macroEnabled ? (Number(document.getElementById('foodCarbsInput').value) || 0) : 0;
-    const fiber = macroEnabled ? (Number(document.getElementById('foodFiberInput').value) || 0) : 0;
-    const protein = macroEnabled ? (Number(document.getElementById('foodProteinInput').value) || 0) : 0;
-    const fat = macroEnabled ? (Number(document.getElementById('foodFatInput').value) || 0) : 0;
-    const sugar = macroEnabled ? (Number(document.getElementById('foodSugarInput').value) || 0) : 0;
+    const carbs = macroEnabled ? round1(Number(document.getElementById('foodCarbsInput').value) || 0) : 0;
+    const fiber = macroEnabled ? round1(Number(document.getElementById('foodFiberInput').value) || 0) : 0;
+    const protein = macroEnabled ? round1(Number(document.getElementById('foodProteinInput').value) || 0) : 0;
+    const fat = macroEnabled ? round1(Number(document.getElementById('foodFatInput').value) || 0) : 0;
+    const sugar = macroEnabled ? round1(Number(document.getElementById('foodSugarInput').value) || 0) : 0;
 
     if (!name || isNaN(cal) || cal <= 0) {
       await showAppNotice('請填寫食物名稱與有效的熱量數字喔！', '欄位未完成');
       return;
     }
 
-    if (grams && !note.includes(`${grams}g`) && !note.includes(`${grams} g`)) {
-      note = note ? `${grams}g · ${note}` : `${grams}g`;
+    if (grams && !note.includes(`${fmt1(grams)}g`) && !note.includes(`${grams}g`)) {
+      note = note ? `${fmt1(grams)}g · ${note}` : `${fmt1(grams)}g`;
     }
 
     appData.foods.push({
@@ -2246,17 +2558,17 @@
     for (const item of db) {
       if (item.keys.some(k => text.includes(k))) {
         const ratio = effectiveGrams ? (effectiveGrams / 100) : 1;
-        const cal = effectiveGrams ? Math.round(ratio * item.per100g) : item.unitDefault;
+        const cal = effectiveGrams ? round1(ratio * item.per100g) : round1(item.unitDefault);
         return {
           name: text,
-          grams: effectiveGrams ? Math.round(effectiveGrams * 10) / 10 : '',
+          grams: effectiveGrams ? round1(effectiveGrams) : '',
           calories: cal,
           carbs: round1(item.carbs * ratio),
           fiber: round1(item.fiber * ratio),
           protein: round1(item.protein * ratio),
           fat: round1(item.fat * ratio),
           sugar: round1(item.sugar * ratio),
-          note: effectiveGrams ? `本地秒算 ${effectiveGrams}g (${item.per100g} kcal/100g)` : '本地單份估算'
+          note: effectiveGrams ? `本地秒算 ${fmt1(effectiveGrams)}g (${fmt1(item.per100g)} kcal/100g)` : '本地單份估算'
         };
       }
     }
@@ -2266,20 +2578,20 @@
   function applyNutritionResult(result) {
     if (result.foodName) document.getElementById('foodNameInput').value = result.foodName;
     if (result.grams !== undefined && result.grams !== null && result.grams !== '') {
-      document.getElementById('foodGramsInput').value = result.grams;
+      document.getElementById('foodGramsInput').value = round1(Number(result.grams));
     }
     if (result.calories !== undefined && result.calories !== null) {
-      document.getElementById('foodCalInput').value = Math.round(Number(result.calories));
+      document.getElementById('foodCalInput').value = round1(Number(result.calories));
     }
     if (result.note && !document.getElementById('foodNoteInput').value) {
       document.getElementById('foodNoteInput').value = result.note;
     }
     if (appData.settings.macroEnabled) {
-      if (result.carbs !== undefined) document.getElementById('foodCarbsInput').value = result.carbs;
-      if (result.fiber !== undefined) document.getElementById('foodFiberInput').value = result.fiber;
-      if (result.protein !== undefined) document.getElementById('foodProteinInput').value = result.protein;
-      if (result.fat !== undefined) document.getElementById('foodFatInput').value = result.fat;
-      if (result.sugar !== undefined) document.getElementById('foodSugarInput').value = result.sugar;
+      if (result.carbs !== undefined) document.getElementById('foodCarbsInput').value = round1(Number(result.carbs));
+      if (result.fiber !== undefined) document.getElementById('foodFiberInput').value = round1(Number(result.fiber));
+      if (result.protein !== undefined) document.getElementById('foodProteinInput').value = round1(Number(result.protein));
+      if (result.fat !== undefined) document.getElementById('foodFatInput').value = round1(Number(result.fat));
+      if (result.sugar !== undefined) document.getElementById('foodSugarInput').value = round1(Number(result.sugar));
     }
   }
 
@@ -2287,7 +2599,7 @@
     const apiKey = (appData.settings.geminiApiKey || '').trim();
     const textInput = document.getElementById('foodNameInput').value.trim();
     const gramsInput = Number(document.getElementById('foodGramsInput').value) || 0;
-    const queryDesc = gramsInput > 0 ? `${textInput} ${gramsInput}g` : textInput;
+    const queryDesc = gramsInput > 0 ? `${textInput} ${fmt1(gramsInput)}g` : textInput;
 
     if (!textInput && !currentPhotoBase64) {
       await showAppNotice('請先輸入食物名稱（可順便填公克數），或從「拍照／相簿」選取餐點照片喔！', '缺少食物資訊');
@@ -2324,8 +2636,8 @@
 
     const wantMacro = !!appData.settings.macroEnabled;
     const promptText = wantMacro
-      ? `估算台灣常見食物熱量與營養素。輸入：${currentPhotoBase64 ? '[圖片]' : ''}${queryDesc}。只回傳純JSON：{"foodName":"品名","grams":公克數字或空字串,"calories":整數,"carbs":數字,"fiber":數字,"protein":數字,"fat":數字,"sugar":數字,"note":"簡短說明"}`
-      : `估算台灣常見食物熱量。輸入：${currentPhotoBase64 ? '[圖片]' : ''}${queryDesc}。只回傳純JSON：{"foodName":"品名","grams":公克數字或空字串,"calories":整數,"note":"簡短說明"}`;
+      ? `估算台灣常見食物熱量與營養素。輸入：${currentPhotoBase64 ? '[圖片]' : ''}${queryDesc}。只回傳純JSON：{"foodName":"品名","grams":公克數字或空字串,"calories":數字,"carbs":數字,"fiber":數字,"protein":數字,"fat":數字,"sugar":數字,"note":"簡短說明"}`
+      : `估算台灣常見食物熱量。輸入：${currentPhotoBase64 ? '[圖片]' : ''}${queryDesc}。只回傳純JSON：{"foodName":"品名","grams":公克數字或空字串,"calories":數字,"note":"簡短說明"}`;
 
     const parts = [{ text: promptText }];
     if (currentPhotoBase64) {
@@ -2428,7 +2740,7 @@
     }
 
     if (matched) {
-      document.getElementById('extraBurnInput').value = Math.round(estimatedBurn);
+      document.getElementById('extraBurnInput').value = fmt1(estimatedBurn);
       updateLiveBodyLedgerPreview();
     }
   }
@@ -2436,18 +2748,19 @@
   function updateLiveBodyLedgerPreview() {
     const wInput = document.getElementById('weightInput').value;
     const wVal = wInput ? Number(wInput) : getEffectiveWeightForDate(selectedDate);
-    const extraVal = Number(document.getElementById('extraBurnInput').value) || 0;
+    const extraVal = round1(Number(document.getElementById('extraBurnInput').value) || 0);
     const calc = computeBmrAndBaseTdee(wVal);
 
     if (!calc) {
       document.getElementById('liveBodyLedgerPreview').innerHTML =
-        `填寫完整性別、年齡、身高與體重後可計算基礎 TDEE（目前額外消耗 <strong>${extraVal}</strong> kcal）`;
+        `填寫完整性別、年齡、身高與體重後可計算基礎 TDEE（目前額外消耗 <strong>${fmt1(extraVal)}</strong> kcal）`;
       return;
     }
 
     const { bmr, baseTdee, weightUsed } = calc;
+    const totalDay = round1(baseTdee + extraVal);
     document.getElementById('liveBodyLedgerPreview').innerHTML =
-      `依 <strong>${weightUsed} kg</strong> 計算：BMR <strong>${bmr}</strong> kcal · 基礎 TDEE <strong>${baseTdee}</strong> kcal + 額外消耗 <strong>${extraVal}</strong> kcal = 當天總消耗 <strong>${baseTdee + extraVal}</strong> kcal`;
+      `依 <strong>${fmt1(weightUsed)} kg</strong> 計算：BMR <strong>${fmt1(bmr)}</strong> kcal · 基礎 TDEE <strong>${fmt1(baseTdee)}</strong> kcal + 額外消耗 <strong>${fmt1(extraVal)}</strong> kcal = 當天總消耗 <strong>${fmt1(totalDay)}</strong> kcal`;
   }
 
   function toggleAddMedPresetBox() {
@@ -2519,7 +2832,7 @@
           </div>
           <div style="display:flex; align-items:center; gap:6px;">
             <span style="font-size:13px; font-weight:700; color:${isChecked ? 'var(--primary-dark)' : 'var(--muted)'};">${isChecked ? '已服用' : '未勾選'}</span>
-            <button type="button" class="del-btn" style="font-size:13px;" onclick="deleteMedPreset('${m.id}', event)">✕</button>
+            <button type="button" class="icon-action-btn del" onclick="deleteMedPreset('${m.id}', event)">✕</button>
           </div>
         </div>
       `;
@@ -2529,15 +2842,15 @@
   async function saveBodyRecord() {
     const weight = document.getElementById('weightInput').value;
     const bodyFat = document.getElementById('bodyFatInput').value;
-    const extraBurn = Number(document.getElementById('extraBurnInput').value) || 0;
+    const extraBurn = round1(Number(document.getElementById('extraBurnInput').value) || 0);
     const activityNote = document.getElementById('activityNoteInput').value.trim();
     const medNote = document.getElementById('medNoteInput').value.trim();
     const isPeriod = document.getElementById('periodCheck').checked;
     const prevLog = appData.bodyLogs[selectedDate] || {};
 
     appData.bodyLogs[selectedDate] = {
-      weight: weight ? Number(weight) : null,
-      bodyFat: bodyFat ? Number(bodyFat) : null,
+      weight: weight ? round1(Number(weight)) : null,
+      bodyFat: bodyFat ? round1(Number(bodyFat)) : null,
       extraBurn,
       activityNote,
       checkedMedIds: Array.isArray(prevLog.checkedMedIds) ? prevLog.checkedMedIds : [],
@@ -2549,6 +2862,196 @@
     renderAll();
     renderWeightChart();
     await showAppNotice('已儲存 ' + selectedDate + ' 的身體與活動記錄！', '儲存成功', '太好了');
+  }
+
+  /* ==================== 近期身體與赤字記錄明細（按月 / 按週 / 近3個月 / 全展開 + 摺疊） ==================== */
+  function setHistoryViewMode(mode) {
+    historyViewMode = mode;
+    document.querySelectorAll('#historyModeBar .mode-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.mode === mode);
+    });
+    renderBodyHistorySection();
+  }
+
+  function getWeekKeyAndLabel(dateStr) {
+    const d = new Date(dateStr + 'T00:00:00');
+    const dayOfWeek = d.getDay();
+    const diffToMon = (dayOfWeek + 6) % 7;
+    const mon = new Date(d);
+    mon.setDate(d.getDate() - diffToMon);
+    const sun = new Date(mon);
+    sun.setDate(mon.getDate() + 6);
+
+    const fmtShort = dt => {
+      const off = dt.getTimezoneOffset() * 60000;
+      const iso = new Date(dt.getTime() - off).toISOString().slice(0, 10);
+      return { iso, md: iso.slice(5) };
+    };
+    const mInfo = fmtShort(mon);
+    const sInfo = fmtShort(sun);
+    return {
+      key: `w_${mInfo.iso}`,
+      label: `${mInfo.md} ～ ${sInfo.md}`
+    };
+  }
+
+  function getThreeMonthsCutoffStr() {
+    const ref = new Date(getTodayStr() + 'T00:00:00');
+    ref.setMonth(ref.getMonth() - 3);
+    const off = ref.getTimezoneOffset() * 60000;
+    return new Date(ref.getTime() - off).toISOString().slice(0, 10);
+  }
+
+  function buildDayRowData(d) {
+    const item = appData.bodyLogs[d] || {};
+    const cIds = Array.isArray(item.checkedMedIds) ? item.checkedMedIds : [];
+    const names = appData.medPresets.filter(m => cIds.includes(m.id)).map(m => m.name);
+    if (item.medNote) names.push(item.medNote);
+    const hasMed = names.length > 0;
+    const extraStr = item.extraBurn ? ` · 額外+${fmt1(item.extraBurn)}kcal${item.activityNote ? `(${escapeHtml(item.activityNote)})` : ''}` : '';
+
+    const s = appData.settings;
+    const extraActivity = Number(s.activity) || 1.2;
+    const dayFoods = appData.foods.filter(f => f.date === d);
+    const eatenCal = round1(dayFoods.reduce((sum, f) => sum + (Number(f.cal) || 0), 0));
+    const weightForDay = item.weight ? Number(item.weight) : getEffectiveWeightForDate(d);
+    const profileCalc = computeBmrAndBaseTdee(weightForDay, {
+      gender: s.gender,
+      age: s.age,
+      height: s.height,
+      activity: extraActivity
+    });
+
+    let deficitVal = null;
+    let deficitBadgeHtml = `<span style="font-size:11px; color:var(--muted);">待填數值</span>`;
+    if (profileCalc) {
+      if (dayFoods.length === 0) {
+        deficitBadgeHtml = `<span style="font-size:11px; color:var(--muted);">未記飲食</span>`;
+      } else {
+        const totalDayTdee = round1(profileCalc.baseTdee + (Number(item.extraBurn) || 0));
+        const netDeficit = round1(totalDayTdee - eatenCal);
+        deficitVal = netDeficit;
+        if (netDeficit > 0) {
+          deficitBadgeHtml = `<span style="font-size:12px; font-weight:700; color:var(--primary-dark);">${fmtSigned1(netDeficit)} kcal 赤字</span>`;
+        } else if (netDeficit < 0) {
+          deficitBadgeHtml = `<span style="font-size:12px; font-weight:700; color:var(--danger);">${fmtSigned1(netDeficit)} kcal 盈餘</span>`;
+        } else {
+          deficitBadgeHtml = `<span style="font-size:12px; font-weight:700; color:var(--muted);">${fmt1(0)} kcal 持平</span>`;
+        }
+      }
+    }
+
+    const rowHtml = `
+      <div class="list-item">
+        <div>
+          <div style="font-size:13px; font-weight:600; display:flex; align-items:center; flex-wrap:wrap; gap:4px;">
+            <span>${d}</span>
+            ${item.isPeriod ? '<span class="badge-pill">生理期</span>' : ''}
+            ${hasMed ? '<span class="badge-pill badge-med">用藥/保健</span>' : ''}
+          </div>
+          <div style="font-size:12px; color:var(--muted); margin-top:2px;">
+            ${item.weight ? `體重 ${fmt1(item.weight)} kg` : '未記體重'}
+            ${item.bodyFat ? ` · 體脂 ${fmt1(item.bodyFat)}%` : ''}
+            ${extraStr}
+            ${hasMed ? ` · ${escapeHtml(names.join('、'))}` : ''}
+          </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0; margin-left:8px;">
+          ${deficitBadgeHtml}
+        </div>
+      </div>
+    `;
+
+    return { date: d, deficitVal, rowHtml };
+  }
+
+  function toggleHistoryGroup(groupKey) {
+    const stateKey = `${historyViewMode}:${groupKey}`;
+    collapsedGroups[stateKey] = !collapsedGroups[stateKey];
+    renderBodyHistorySection();
+  }
+
+  function renderBodyHistorySection() {
+    const histEl = document.getElementById('bodyHistoryList');
+    let allDates = Object.keys(appData.bodyLogs).sort().reverse();
+
+    if (historyViewMode === '3months') {
+      const cutoff = getThreeMonthsCutoffStr();
+      allDates = allDates.filter(d => d >= cutoff);
+    }
+
+    if (allDates.length === 0) {
+      histEl.innerHTML = `<div style="font-size:13px; color:var(--muted); text-align:center; padding:8px 0;">此區間尚無身體記錄</div>`;
+      return;
+    }
+
+    if (historyViewMode === 'all') {
+      histEl.innerHTML = allDates.map(d => buildDayRowData(d).rowHtml).join('');
+      return;
+    }
+
+    const groupsMap = new Map();
+    const groupOrder = [];
+
+    allDates.forEach(d => {
+      let gKey, gLabel;
+      if (historyViewMode === 'week') {
+        const wInfo = getWeekKeyAndLabel(d);
+        gKey = wInfo.key;
+        gLabel = wInfo.label;
+      } else {
+        gKey = `m_${d.slice(0, 7)}`;
+        gLabel = d.slice(0, 7);
+      }
+
+      if (!groupsMap.has(gKey)) {
+        groupsMap.set(gKey, { key: gKey, label: gLabel, dates: [], netSum: 0, hasDeficitData: false });
+        groupOrder.push(gKey);
+      }
+
+      const row = buildDayRowData(d);
+      const grp = groupsMap.get(gKey);
+      grp.dates.push(d);
+      if (row.deficitVal !== null) {
+        grp.netSum = round1(grp.netSum + row.deficitVal);
+        grp.hasDeficitData = true;
+      }
+    });
+
+    histEl.innerHTML = groupOrder.map(gKey => {
+      const grp = groupsMap.get(gKey);
+      const stateKey = `${historyViewMode}:${gKey}`;
+      const isOpen = !collapsedGroups[stateKey];
+
+      let sumBadge = `<span style="color:var(--muted);">--</span>`;
+      if (grp.hasDeficitData) {
+        const cls = grp.netSum >= 0 ? 'ledger-deficit-pos' : 'ledger-deficit-neg';
+        const tag = grp.netSum >= 0 ? '赤字' : '盈餘';
+        sumBadge = `<span class="${cls}">${fmtSigned1(grp.netSum)} ${tag}</span>`;
+      }
+
+      const bodyRowsHtml = isOpen
+        ? grp.dates.map(d => buildDayRowData(d).rowHtml).join('')
+        : '';
+
+      return `
+        <div class="history-group ${isOpen ? 'open' : ''}">
+          <button type="button" class="history-group-header" onclick="toggleHistoryGroup('${gKey}')">
+            <span class="history-group-title">
+              <span>${escapeHtml(grp.label)}</span>
+              <span style="font-size:11px; color:var(--muted); font-weight:500;">(${grp.dates.length}天)</span>
+            </span>
+            <span class="history-group-meta">
+              ${sumBadge}
+              <span class="caret-ico">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </span>
+          </button>
+          <div class="history-group-body">${bodyRowsHtml}</div>
+        </div>
+      `;
+    }).join('');
   }
 
   function renderBodySection() {
@@ -2567,19 +3070,18 @@
     let summaryHtml = '';
     if (log.weight) {
       if (startW) {
-        const diff = (log.weight - startW).toFixed(1);
-        const diffStr = diff > 0 ? `+${diff} kg` : `${diff} kg`;
-        summaryHtml += `體重：<strong>${log.weight} kg</strong>（較基準 ${diffStr}）<br/>`;
+        const diff = round1(Number(log.weight) - startW);
+        summaryHtml += `體重：<strong>${fmt1(log.weight)} kg</strong>（較基準 ${fmtSigned1(diff)} kg）<br/>`;
       } else {
-        summaryHtml += `體重：<strong>${log.weight} kg</strong><br/>`;
+        summaryHtml += `體重：<strong>${fmt1(log.weight)} kg</strong><br/>`;
       }
     } else {
       const effW = getEffectiveWeightForDate(selectedDate);
-      summaryHtml += effW ? `體重：今日未填（沿用 ${effW} kg）<br/>` : `體重：尚未填寫<br/>`;
+      summaryHtml += effW ? `體重：今日未填（沿用 ${fmt1(effW)} kg）<br/>` : `體重：尚未填寫<br/>`;
     }
 
     if (log.extraBurn || log.activityNote) {
-      summaryHtml += `額外活動：<strong>+${Number(log.extraBurn) || 0} kcal</strong>${log.activityNote ? `（${escapeHtml(log.activityNote)}）` : ''}<br/>`;
+      summaryHtml += `額外活動：<strong>+${fmt1(Number(log.extraBurn) || 0)} kcal</strong>${log.activityNote ? `（${escapeHtml(log.activityNote)}）` : ''}<br/>`;
     }
 
     const checkedIds = Array.isArray(log.checkedMedIds) ? log.checkedMedIds : [];
@@ -2590,71 +3092,7 @@
     if (log.isPeriod) summaryHtml += ` <span class="badge-pill">生理期</span>`;
     document.getElementById('todayBodySummary').innerHTML = summaryHtml;
 
-    const dates = Object.keys(appData.bodyLogs).sort().reverse().slice(0, 14);
-    const histEl = document.getElementById('bodyHistoryList');
-    if (dates.length === 0) {
-      histEl.innerHTML = `<div style="font-size:13px; color:var(--muted); text-align:center;">尚無身體記錄</div>`;
-    } else {
-      const s = appData.settings;
-      const extraActivity = Number(s.activity) || 1.2;
-
-      histEl.innerHTML = dates.map(d => {
-        const item = appData.bodyLogs[d];
-        const cIds = Array.isArray(item.checkedMedIds) ? item.checkedMedIds : [];
-        const names = appData.medPresets.filter(m => cIds.includes(m.id)).map(m => m.name);
-        if (item.medNote) names.push(item.medNote);
-        const hasMed = names.length > 0;
-        const extraStr = item.extraBurn ? ` · 額外+${item.extraBurn}kcal${item.activityNote ? `(${escapeHtml(item.activityNote)})` : ''}` : '';
-
-        const dayFoods = appData.foods.filter(f => f.date === d);
-        const eatenCal = dayFoods.reduce((sum, f) => sum + (Number(f.cal) || 0), 0);
-        const weightForDay = item.weight ? Number(item.weight) : getEffectiveWeightForDate(d);
-        const profileCalc = computeBmrAndBaseTdee(weightForDay, {
-          gender: s.gender,
-          age: s.age,
-          height: s.height,
-          activity: extraActivity
-        });
-
-        let deficitBadgeHtml = `<span style="font-size:11px; color:var(--muted);">待填數值</span>`;
-        if (profileCalc) {
-          if (dayFoods.length === 0) {
-            deficitBadgeHtml = `<span style="font-size:11px; color:var(--muted);">未記飲食</span>`;
-          } else {
-            const totalDayTdee = profileCalc.baseTdee + (Number(item.extraBurn) || 0);
-            const netDeficit = totalDayTdee - eatenCal;
-            if (netDeficit > 0) {
-              deficitBadgeHtml = `<span style="font-size:12px; font-weight:700; color:var(--primary-dark);">+${netDeficit.toLocaleString()} kcal 赤字</span>`;
-            } else if (netDeficit < 0) {
-              deficitBadgeHtml = `<span style="font-size:12px; font-weight:700; color:var(--danger);">${netDeficit.toLocaleString()} kcal 盈餘</span>`;
-            } else {
-              deficitBadgeHtml = `<span style="font-size:12px; font-weight:700; color:var(--muted);">0 kcal 持平</span>`;
-            }
-          }
-        }
-
-        return `
-          <div class="list-item">
-            <div>
-              <div style="font-size:13px; font-weight:600; display:flex; align-items:center; flex-wrap:wrap; gap:4px;">
-                <span>${d}</span>
-                ${item.isPeriod ? '<span class="badge-pill">生理期</span>' : ''}
-                ${hasMed ? '<span class="badge-pill badge-med">用藥/保健</span>' : ''}
-              </div>
-              <div style="font-size:12px; color:var(--muted); margin-top:2px;">
-                ${item.weight ? `體重 ${item.weight} kg` : '未記體重'}
-                ${item.bodyFat ? ` · 體脂 ${item.bodyFat}%` : ''}
-                ${extraStr}
-                ${hasMed ? ` · ${escapeHtml(names.join('、'))}` : ''}
-              </div>
-            </div>
-            <div style="text-align:right; flex-shrink:0; margin-left:8px;">
-              ${deficitBadgeHtml}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
+    renderBodyHistorySection();
   }
 
   function renderWeightChart() {
@@ -2665,12 +3103,26 @@
     const h = canvas.height;
     ctx.clearRect(0, 0, w, h);
 
-    const isPastel = appData.settings.theme === 'pastel4';
-    const lineColor = isPastel ? '#3B7366' : '#10b981';
-    const medDotColor = isPastel ? '#99B2D9' : '#4f46e5';
-    const periodShade = isPastel ? 'rgba(201, 107, 107, 0.14)' : 'rgba(236, 72, 153, 0.14)';
-    const gridColor = isPastel ? '#E2DFCE' : '#e5e7eb';
-    const labelColor = isPastel ? '#6C7670' : '#6b7280';
+    const theme = normalizeTheme(appData.settings.theme);
+    let lineColor = '#10b981';
+    let medDotColor = '#4f46e5';
+    let periodShade = 'rgba(236, 72, 153, 0.14)';
+    let gridColor = '#e5e7eb';
+    let labelColor = '#6b7280';
+
+    if (theme === 'soft-green') {
+      lineColor = '#3B7366';
+      medDotColor = '#99B2D9';
+      periodShade = 'rgba(201, 107, 107, 0.14)';
+      gridColor = '#E2DFCE';
+      labelColor = '#6C7670';
+    } else if (theme === 'wei') {
+      lineColor = '#8C583A';
+      medDotColor = '#D7889A';
+      periodShade = 'rgba(215, 136, 154, 0.18)';
+      gridColor = '#E7DEC8';
+      labelColor = '#7C6B62';
+    }
 
     const dates = Object.keys(appData.bodyLogs).sort().slice(-14);
     const points = dates.map(d => {
@@ -2678,11 +3130,11 @@
       const hasMed = (Array.isArray(log.checkedMedIds) && log.checkedMedIds.length > 0) || !!log.medNote;
       return {
         date: d,
-        weight: log.weight,
+        weight: Number(log.weight),
         isPeriod: log.isPeriod,
         hasMed
       };
-    }).filter(p => p.weight !== null && p.weight !== undefined);
+    }).filter(p => isFinite(p.weight) && p.weight > 0);
 
     if (points.length < 2) {
       ctx.fillStyle = labelColor;
@@ -2695,7 +3147,7 @@
     const weights = points.map(p => p.weight);
     const minW = Math.min(...weights) - 0.5;
     const maxW = Math.max(...weights) + 0.5;
-    const padL = 42, padR = 20, padT = 20, padB = 28;
+    const padL = 44, padR = 20, padT = 20, padB = 28;
     const plotW = w - padL - padR;
     const plotH = h - padT - padB;
 
@@ -2720,7 +3172,7 @@
       ctx.moveTo(padL, y);
       ctx.lineTo(w - padR, y);
       ctx.stroke();
-      ctx.fillText(val.toFixed(1), padL - 6, y + 4);
+      ctx.fillText(fmt1(val), padL - 6, y + 4);
     });
 
     ctx.strokeStyle = lineColor;
@@ -2767,14 +3219,14 @@
 
       const dayFoods = appData.foods.filter(f => f.date === dateStr);
       if (dayFoods.length === 0) break;
-      const sum = dayFoods.reduce((acc, cur) => acc + Number(cur.cal), 0);
+      const sum = round1(dayFoods.reduce((acc, cur) => acc + (Number(cur.cal) || 0), 0));
       if (sum < safeMin) consecutiveLow++;
       else break;
     }
 
     if (consecutiveLow >= thresholdDays) {
       document.getElementById('lowIntakeText').innerHTML =
-        `<strong>溫和提醒：</strong>你已連續 <strong>${consecutiveLow} 天</strong> 攝取低於安全基準線（${safeMin} kcal）。長期吃太少容易讓身體自動省電、日常活動量下降或更容易疲倦嘴饞，今天可以適度補充優質蛋白質與複合碳水喔！`;
+        `<strong>溫和提醒：</strong>你已連續 <strong>${consecutiveLow} 天</strong> 攝取低於安全基準線（${fmt1(safeMin)} kcal）。長期吃太少容易讓身體自動省電、日常活動量下降或更容易疲倦嘴饞，今天可以適度補充優質蛋白質與複合碳水喔！`;
       banner.classList.add('show');
     } else {
       banner.classList.remove('show');
@@ -2793,7 +3245,7 @@
     const height = document.getElementById('setHeight').value;
     const weight = document.getElementById('setStartWeight').value;
     const activity = document.getElementById('setActivity').value;
-    const deficit = Number(document.getElementById('setDeficit').value) || 0;
+    const deficit = round1(Number(document.getElementById('setDeficit').value) || 0);
 
     const calc = computeBmrAndBaseTdee(weight, { gender, age, height, activity });
     if (!calc) {
@@ -2803,16 +3255,16 @@
     }
 
     const { bmr, baseTdee } = calc;
-    const targetCal = Math.max(800, baseTdee - deficit);
+    const targetCal = round1(Math.max(800, baseTdee - deficit));
 
     document.getElementById('calcPreviewText').innerHTML =
-      `基礎代謝 (BMR)：<strong>${bmr}</strong> kcal ｜ 基礎 TDEE：<strong>${baseTdee}</strong> kcal<br/>` +
-      `預估每日建議攝取上限：<strong>${targetCal}</strong> kcal`;
+      `基礎代謝 (BMR)：<strong>${fmt1(bmr)}</strong> kcal ｜ 基礎 TDEE：<strong>${fmt1(baseTdee)}</strong> kcal<br/>` +
+      `預估每日建議攝取上限：<strong>${fmt1(targetCal)}</strong> kcal`;
   }
 
   function loadSettingsToForm() {
     const s = appData.settings;
-    applyAppTheme(s.theme || 'default');
+    applyAppTheme(s.theme);
     document.getElementById('setGeminiKey').value = s.geminiApiKey || '';
     document.getElementById('setGender').value = s.gender || 'female';
     document.getElementById('setAge').value = s.age ?? '';
@@ -2841,21 +3293,21 @@
   async function saveSettings() {
     appData.settings = {
       ...appData.settings,
-      theme: appData.settings.theme || 'default',
+      theme: normalizeTheme(appData.settings.theme),
       geminiApiKey: document.getElementById('setGeminiKey').value.trim(),
       gender: document.getElementById('setGender').value,
       age: document.getElementById('setAge').value ? Number(document.getElementById('setAge').value) : '',
       height: document.getElementById('setHeight').value ? Number(document.getElementById('setHeight').value) : '',
-      startWeight: document.getElementById('setStartWeight').value ? Number(document.getElementById('setStartWeight').value) : '',
+      startWeight: document.getElementById('setStartWeight').value ? round1(Number(document.getElementById('setStartWeight').value)) : '',
       activity: Number(document.getElementById('setActivity').value) || 1.2,
-      deficit: document.getElementById('setDeficit').value ? Number(document.getElementById('setDeficit').value) : '',
-      waterGoal: document.getElementById('setWaterGoal').value ? Number(document.getElementById('setWaterGoal').value) : '',
-      customCup: document.getElementById('setCustomCup').value ? Number(document.getElementById('setCustomCup').value) : '',
-      carbsGoal: document.getElementById('setCarbsGoal').value ? Number(document.getElementById('setCarbsGoal').value) : '',
-      fiberGoal: document.getElementById('setFiberGoal').value ? Number(document.getElementById('setFiberGoal').value) : '',
-      proteinGoal: document.getElementById('setProteinGoal').value ? Number(document.getElementById('setProteinGoal').value) : '',
-      fatLimit: document.getElementById('setFatLimit').value ? Number(document.getElementById('setFatLimit').value) : '',
-      sugarLimit: document.getElementById('setSugarLimit').value ? Number(document.getElementById('setSugarLimit').value) : '',
+      deficit: document.getElementById('setDeficit').value ? round1(Number(document.getElementById('setDeficit').value)) : '',
+      waterGoal: document.getElementById('setWaterGoal').value ? round1(Number(document.getElementById('setWaterGoal').value)) : '',
+      customCup: document.getElementById('setCustomCup').value ? round1(Number(document.getElementById('setCustomCup').value)) : '',
+      carbsGoal: document.getElementById('setCarbsGoal').value ? round1(Number(document.getElementById('setCarbsGoal').value)) : '',
+      fiberGoal: document.getElementById('setFiberGoal').value ? round1(Number(document.getElementById('setFiberGoal').value)) : '',
+      proteinGoal: document.getElementById('setProteinGoal').value ? round1(Number(document.getElementById('setProteinGoal').value)) : '',
+      fatLimit: document.getElementById('setFatLimit').value ? round1(Number(document.getElementById('setFatLimit').value)) : '',
+      sugarLimit: document.getElementById('setSugarLimit').value ? round1(Number(document.getElementById('setSugarLimit').value)) : '',
       alertEnabled: document.getElementById('setAlertEnabled').checked,
       minSafeCal: document.getElementById('setMinSafeCal').value,
       alertDays: Number(document.getElementById('setAlertDays').value) || 3,
